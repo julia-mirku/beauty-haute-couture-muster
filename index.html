@@ -7,7 +7,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Beauty Haute Couture · Kosmetikstudio Zürich</title>
 <meta name="description" content="Kosmetikstudio in Zürich: Gesichtsbehandlungen, Wimpern und Brauen, Maniküre und Pediküre, Waxing, LPG Endermologie. Über 20 Jahre Erfahrung, Gratis-Parkplatz im Innenhof.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -484,12 +483,7 @@ footer{border-top:0!important}
 .veil{background:rgba(60,30,45,.32)}
 
 /* v8: Waxing-Rechner – Gruppen in Pastellrahmen, Komplett-Zonen automatisch */
-.zgroup{background:#F7ECEE;border:1px solid #EAD3D8;border-radius:10px;padding:14px 14px 16px}
-.zgroup:nth-child(2){background:#EEF2E6;border-color:#D9E3CB}
-.zgroup:nth-child(3){background:#F5EEE2;border-color:#E6D8C1}
-.zgroup:nth-child(4){background:#EFEAF4;border-color:#DCD2E7}
-.zgroup:nth-child(5){background:#F8EDE4;border-color:#EBD6C6}
-.zgroup:nth-child(6){background:#E9F1EF;border-color:#CFE1DC}
+.zgroup{background:#FAF1F2;border:1px solid #EAD6DB;border-radius:10px;padding:14px 14px 16px}
 #zones{gap:14px}
 .zgroup .chip{background:#fff}
 .zgroup .chip[aria-pressed="true"]{background:var(--orchid)}
@@ -511,19 +505,7 @@ footer{border-top:0!important}
 .map-open:hover{background:var(--orchid-d);transform:translateY(-2px)}
 @media (max-width:600px){.map{min-height:440px}.map-open{left:10px;bottom:10px;font-size:13px;padding:8px 12px}}
 
-/* v10: echte Karte im Stil der Seite */
-#lmap{position:absolute;inset:0;background:#F3EDE6}
-#lmap .leaflet-tile-pane{filter:sepia(.35) saturate(.7) hue-rotate(-14deg) brightness(1.04) contrast(.95)}
-.leaflet-container{font-family:var(--sans)}
-.bhc-pin .pin{position:absolute;left:-15px;top:-42px;width:30px;height:30px;background:var(--orchid);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(94,46,73,.45)}
-.bhc-pin .pin::after{content:"";position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:#FBF3F4}
-.bhc-pin .pin-card{position:absolute;left:22px;top:-62px;white-space:nowrap;background:#FBF3F4;border:1px dashed var(--gold);padding:8px 12px;box-shadow:0 8px 20px -10px rgba(94,46,73,.45)}
-.bhc-pin .pin-card b{display:block;font:500 17px/1.2 var(--serif);color:var(--orchid-d)}
-.bhc-pin .pin-card small{font-size:12.5px;color:var(--muted)}
-.bhc-tip{background:#FBF3F4;border:0;box-shadow:0 4px 12px -6px rgba(94,46,73,.5);color:var(--orchid-d);font-weight:600;font-size:12.5px;padding:3px 8px}
-.bhc-tip::before{display:none}
-.leaflet-control-zoom a{color:var(--orchid)!important}
-.map-open{z-index:500}
+
 
 /* v10: kurze Titel nie umbrechen */
 .voucher .h2{font-size:clamp(30px,3.2vw,46px)}
@@ -549,6 +531,12 @@ p,.intro,.lead,.sub{text-wrap:pretty}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid #6b8cff;outline-offset:2px}
+/* v11: Instagram in der Kopfzeile */
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--orchid);border:1px solid var(--blush2);background:#fff;transition:background .2s,color .2s}
+.ig:hover,.ig:focus-visible{background:var(--orchid);color:#fff}
+@media (max-width:1020px){.ig{margin-left:auto}.top .only-narrow{margin-left:0!important}}
+@media (max-width:440px){.top .wrap{gap:7px}.ig{width:36px;height:36px}.mark span{font-size:18px}.top .only-narrow{padding:0 13px}.burger{width:36px}}
+@media (max-width:370px){.ig{width:34px;height:34px}.ig svg{width:18px;height:18px}.mark span{font-size:14.5px}.top .wrap{gap:5px}.top .only-narrow{padding:0 10px}.burger{width:32px}}
 </style>
 </head>
 <body>
@@ -566,6 +554,7 @@ p,.intro,.lead,.sub{text-wrap:pretty}
       <a href="#salon" data-en="Salon">Salon</a>
     </nav>
     <div class="lang" role="group" aria-label="Sprache"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <a class="ig" href="https://www.instagram.com/beauty.haute.couture.gmbh/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-light only-wide" href="#kontakt" data-en="Book">Termin</a><a class="btn btn-light only-narrow" href="tel:+41442027700" data-en="Call">Anrufen</a>
     <button class="burger" type="button" aria-label="Menü" aria-expanded="false" id="burger"><i></i><i></i><i></i></button>
   </div>
@@ -747,7 +736,7 @@ p,.intro,.lead,.sub{text-wrap:pretty}
         <li><b data-en="By car">Auto</b><span data-en="Free parking in our courtyard.">Gratis-Parkplätze in unserem Innenhof.</span></li>
       </ul>
     </div>
-    <div class="map"><div id="lmap" role="region" aria-label="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich"></div><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Route in Google Maps →">Route in Google Maps →</a></div>
+    <div class="map"><img src="img/map.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" loading="lazy"><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Route in Google Maps →">Route in Google Maps →</a></div>
   </div>
   </div>
 </section>
@@ -1010,18 +999,6 @@ const want=(q==='en'||q==='de')?q:saved; if(want==='en') setLang('en');
 function fitTitles(){document.querySelectorAll('.h2').forEach(h=>{h.classList.remove('two');if(!h.querySelector('em'))return;
   const lh=parseFloat(getComputedStyle(h).lineHeight)||40;if(h.getBoundingClientRect().height>lh*1.5)h.classList.add('two');});}
 addEventListener('resize',fitTitles);addEventListener('load',fitTitles);document.fonts&&document.fonts.ready.then(fitTitles);
-</script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-(function(){
-  if(!window.L) return;
-  var touch=matchMedia('(hover:none)').matches;
-  var m=L.map('lmap',{center:[47.3816,8.5412],zoom:16,scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:true,attributionControl:true});
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
-  var pin=L.divIcon({className:'bhc-pin',html:'<span class="pin"></span><span class="pin-card"><b>Beauty Haute Couture</b><small>Stampfenbachstrasse 103</small></span>',iconSize:[0,0]});
-  L.marker([47.38284,8.54116],{icon:pin,keyboard:false}).addTo(m);
-  L.circleMarker([47.38018,8.54268],{radius:6,color:'#7A3D5F',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(m).bindTooltip('Tram Stampfenbachplatz',{permanent:true,direction:'left',className:'bhc-tip',offset:[-8,0]});
-})();
 </script>
 </body>
 </html>
