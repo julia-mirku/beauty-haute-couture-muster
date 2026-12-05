@@ -9,14 +9,14 @@
 <meta name="description" content="Kosmetikstudio in Zürich: Gesichtsbehandlungen, Wimpern und Brauen, Maniküre und Pediküre, Waxing, LPG Endermologie. Über 20 Jahre Erfahrung, Gratis-Parkplatz im Innenhof.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --noir:#0E0E0F;--lack:#18181A;--lack2:#222225;
   --ivory:#F6F2EB;--cream:#EDE5D8;--paper:#FBF9F5;
   --ink:#1A1A1C;--muted:#66625C;--line:#D9D1C4;
   --silver:#C3C4C8;--silver-d:#8E8F94;--glow:#F3E6CF;
-  --serif:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --serif:"Playfair Display",Didot,"Times New Roman",serif;
   --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
@@ -290,7 +290,7 @@ section{scroll-margin-top:76px}
 .way li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
 .way li b{font:600 12px/1.9 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--silver-d)}
 .map{min-height:480px;background:var(--cream);position:relative}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:none}
 .addr{margin:0 0 4px;font-size:17px}
 @media (max-width:900px){.contact{grid-template-columns:1fr}.map{min-height:360px}}
 @media (max-width:420px){.way li{grid-template-columns:1fr;gap:2px}}
@@ -373,6 +373,70 @@ button.row{width:100%;text-align:left;background:none;border:0;border-bottom:1px
 .order-clear:hover{color:var(--ink)}
 .planner{grid-template-columns:1fr}
 @media (max-width:600px){body.has-slip footer{padding-bottom:110px}.slip{left:16px;right:16px;bottom:14px;justify-content:space-between}.order{padding:10px}.order-card{padding:28px 20px 22px}}
+
+/* v5: Farbe, lesbare Schrift, Planer, Gutschein */
+body{font-variant-numeric:lining-nums}
+:root{--orchid:#7A3D5F;--orchid-d:#5E2E49;--blush:#F4E3E5;--blush2:#EAD0D5;--gold:#B08D57;--gold-l:#D8C29C}
+.h2 em,.hero h1 em{color:var(--orchid)}
+.label{background:var(--orchid);color:#FBF3F4;outline-color:rgba(255,255,255,.5)}
+.label.light{background:#F2EFEA;color:var(--noir);outline-color:rgba(14,14,15,.35)}
+.btn-dark{background:var(--orchid);color:#FBF3F4}.btn-dark:hover{background:var(--orchid-d)}
+.btn-ghost{border-color:var(--orchid);color:var(--orchid)}.btn-ghost:hover{background:var(--orchid);color:#FBF3F4}
+.tabs button{border-color:rgba(122,61,95,.45)}.tabs button:hover{background:var(--blush)}
+.tabs button[aria-selected="true"],.who button[aria-pressed="true"],.chip[aria-pressed="true"],.amounts button[aria-pressed="true"]{background:var(--orchid);border-color:var(--orchid);color:#FBF3F4}
+.chip[aria-pressed="true"] span{color:#E9CBD6}
+.who{border-color:var(--orchid)}
+.chip:hover,.amounts button:hover{border-color:var(--orchid)}
+.fact b{color:var(--orchid)}
+.method{border-top-color:var(--orchid)}
+.method small,.zgroup h4,.way li b,.order-k{color:var(--gold)}
+.tcard .num,.steps b{color:var(--gold)}
+.tcard a{color:var(--orchid)}
+.menu::before{border-color:var(--gold-l)}
+.menu-head{border-bottom-color:var(--orchid)}
+.row:hover,.row:focus-visible{background:rgba(244,227,229,.6)}
+.row[aria-pressed="true"]{background:var(--blush)}
+.row .ask{color:var(--orchid)}
+.salon .fr::after{border-color:var(--gold)}
+.reason b{color:var(--orchid)}
+.hours{border-top-color:var(--orchid)}
+.hours div:hover{background:rgba(244,227,229,.6)}
+.hours div.today span:first-child::after{background:var(--orchid)}
+.mail{border-bottom-color:var(--orchid)}.big-tel:hover{color:var(--orchid)}
+.hero .pic::before{border-color:var(--gold)}
+.gift-tag{background:var(--blush);color:var(--orchid-d);outline:1px dashed var(--gold);box-shadow:0 18px 40px -10px rgba(94,46,73,.35)}
+.gift-tag small{color:var(--gold)}
+.slip{background:var(--orchid);outline-color:rgba(255,255,255,.55);box-shadow:0 18px 40px -12px rgba(94,46,73,.6)}
+.slip-t{color:#EFD9E1}.slip-n{color:var(--orchid)}
+.order-card::before{border-color:var(--gold-l)}
+.order-list{border-top-color:var(--orchid)}
+.order-gift{background:var(--blush)}
+.order-online{color:var(--orchid)}
+/* Gutschein: Satin statt Schwarz */
+.card{background:linear-gradient(135deg,#FBF1F1 0%,#F1DADD 55%,#EBD6CB 100%);color:var(--orchid-d);overflow:hidden;box-shadow:0 40px 70px -35px rgba(94,46,73,.5)}
+.card::before{border:1px dashed var(--gold);z-index:1}
+.card::after{content:"";position:absolute;top:34px;right:-58px;width:240px;height:26px;background:linear-gradient(180deg,#8C4A6E,var(--orchid) 50%,#6A3352);transform:rotate(40deg);box-shadow:0 4px 10px rgba(94,46,73,.3)}
+.card .t{color:var(--gold)}
+.card .n,.card .amt{position:relative;z-index:2}
+/* Waxing-Planer: ganze Breite nutzen */
+.planner{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px}
+#zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
+.zgroup{margin:0}
+.wax-side{position:sticky;top:96px;background:var(--blush);padding:32px 30px 28px;outline:1px dashed var(--gold);outline-offset:-10px;display:flex;flex-direction:column;gap:12px}
+.wax-k{font:600 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.wax-list{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--orchid)}
+.wax-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--blush2);font-size:15.5px}
+.wax-list li b{font:500 17px/1.3 var(--serif);white-space:nowrap}
+.wax-list .empty{display:block;color:var(--muted)}
+.wax-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.wax-total span{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.wax-total b{font:500 40px/1 var(--serif);color:var(--orchid)}
+.wax-bar{height:6px;background:#fff;border-radius:99px;overflow:hidden}
+.wax-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-l),var(--gold));border-radius:99px;transition:width .45s}
+.wax-bar.full i{background:var(--orchid)}
+.wax-hint{margin:0;font-size:14.5px;color:var(--muted)}
+.wax-side .btn{width:100%}.wax-side .btn[hidden]{display:none}
+@media (max-width:900px){.planner{grid-template-columns:1fr;gap:36px}#zones{grid-template-columns:1fr}.wax-side{position:relative;top:0;padding:26px 22px 22px}}
 
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
@@ -476,6 +540,15 @@ button.row{width:100%;text-align:left;background:none;border:0;border-bottom:1px
         <div class="who" role="group" aria-label="Für"><button type="button" data-who="f" aria-pressed="true" data-en="Women">Damen</button><button type="button" data-who="m" aria-pressed="false" data-en="Men">Herren</button></div>
         <div id="zones"></div>
       </div>
+      <aside class="wax-side" aria-live="polite">
+        <span class="wax-k" data-en="Your waxing">Ihr Waxing</span>
+        <ul class="wax-list" id="waxList"></ul>
+        <div class="wax-total"><span data-en="Waxing total">Waxing gesamt</span><b id="waxSum">CHF 0</b></div>
+        <div class="wax-bar"><i id="waxBar"></i></div>
+        <p class="wax-hint" id="waxHint"></p>
+        <button type="button" class="btn btn-ghost wax-swap" id="waxSwap" data-add="w:5-0" hidden data-en="Switch to full body · CHF 360">Zu Ganzkörper wechseln · CHF 360</button>
+        <button type="button" class="btn btn-dark" data-open data-en="Open order card">Auftragskarte öffnen</button>
+      </aside>
     </div>
   </div>
 </section>
@@ -736,6 +809,20 @@ function renderOrder(bump){
   if(bump&&n){slip.classList.remove('bump');void slip.offsetWidth;slip.classList.add('bump');}
   document.querySelectorAll('[data-add]').forEach(b=>{const on=order.has(b.dataset.add);b.setAttribute('aria-pressed',on);});
   if(bump) renderMenu();
+  renderWax();
+}
+function renderWax(){
+  const ks=[...order.keys()].filter(k=>k.startsWith('w:'));let sum=0,min=0;
+  const lis=ks.map(k=>{const f=info(k);sum+=f.p;min+=f.d;return `<li><span>${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t(f.n).replace(/^Waxing /,''))}</span><b>CHF ${f.p}</b></li>`;});
+  document.getElementById('waxList').innerHTML=ks.length?lis.join(''):`<li class="empty">${t({de:'Gewählte Zonen erscheinen hier – mit Preis und Summe.',en:'Selected zones appear here – with price and total.'})}</li>`;
+  document.getElementById('waxSum').textContent='CHF '+sum;
+  const full=order.has('w:5-0');
+  document.getElementById('waxBar').style.width=Math.min(sum/360,1)*100+'%';
+  document.getElementById('waxBar').parentNode.classList.toggle('full',full||sum>=360);
+  document.getElementById('waxHint').textContent=full?t({de:'Ganzkörper gewählt – alle Zonen inklusive.',en:'Full body chosen – every zone included.'})
+    :sum>=360?t({de:'Ihre Zonen kosten zusammen mehr als Ganzkörper-Waxing (CHF 360).',en:'Your zones together cost more than full-body waxing (CHF 360).'})
+    :t({de:'Ganzkörper-Waxing kostet CHF 360 – der Balken zeigt, wie nah Ihre Auswahl daran ist.',en:'Full-body waxing costs CHF 360 – the bar shows how close your selection is.'});
+  document.getElementById('waxSwap').hidden=full||sum<360;
 }
 const AM=[50,100,150,200,500,1000,2000,3000];
 const fmt=(v)=>v>=1000?(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'’')):String(v);
@@ -762,6 +849,7 @@ document.getElementById('orderClear').onclick=()=>{order.clear();renderOrder(tru
 document.getElementById('voucherAdd').onclick=()=>{order.delete('v');order.set('v',true);renderOrder(true);};
 
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-open]')){openOrder(true);return;}
   const tb=e.target.closest('[data-t]'); if(tb){tab=tb.dataset.t;renderTabs();renderMenu();return;}
   const ad=e.target.closest('[data-add]'); if(ad){toggle(ad.dataset.add);return;}
   const dl=e.target.closest('[data-del]'); if(dl){order.delete(dl.dataset.del);renderOrder(true);return;}
