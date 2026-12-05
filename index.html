@@ -698,6 +698,16 @@ footer nav{gap:8px 22px}
 .tcard{background:#FBFBFA}
 .method{background:#FBFBFA}
 @media (max-width:900px){.hero .pic{padding:10px}.pic-cap{top:20px;right:20px}}
+
+/* v14: Waxing-Panel ohne Leerraum – Panel und Zonen enden bündig (≥1181px, kein sticky) */
+@media (min-width:1181px){
+  .planner .wax-side{position:relative;top:0;align-self:stretch;height:0;min-height:100%;box-sizing:border-box;overflow:hidden}
+  .planner .wax-list{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:auto}
+  .planner .wax-side>*:not(.wax-list){flex:none}
+  .planner .wax-list{min-height:96px}
+  .planner .wax-list:has(.empty){display:flex;flex-direction:column;justify-content:center}
+  .planner .wax-bar.full~.wax-deals{display:none}
+}
 </style>
 </head>
 <body>
