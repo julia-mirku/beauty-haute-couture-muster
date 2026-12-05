@@ -498,6 +498,18 @@ footer{border-top:0!important}
 .wax-deal:hover{border-style:solid;border-color:var(--orchid)}
 .wax-deal b{color:var(--orchid)}.wax-deal s{color:var(--muted)}
 
+/* v9: halbe Abstände, eigene Karte */
+.sec{padding:55px 0}
+@media (max-width:600px){.sec{padding:40px 0}}
+.methods{margin-bottom:32px}
+.intro{margin-bottom:32px}
+@media (max-width:600px){.intro{margin-bottom:24px}}
+.map{background:#F3EDE6;overflow:hidden;box-shadow:inset 0 0 0 1px var(--gold-l)}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.map-open{position:absolute;left:16px;bottom:16px;background:var(--orchid);color:#FBF3F4;text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 16px;box-shadow:0 10px 24px -12px rgba(94,46,73,.6);transition:background .2s,transform .2s}
+.map-open:hover{background:var(--orchid-d);transform:translateY(-2px)}
+@media (max-width:600px){.map{min-height:440px}.map-open{left:10px;bottom:10px;font-size:13px;padding:8px 12px}}
+
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -700,7 +712,7 @@ footer{border-top:0!important}
         <li><b data-en="By car">Auto</b><span data-en="Free parking in our courtyard.">Gratis-Parkplätze in unserem Innenhof.</span></li>
       </ul>
     </div>
-    <div class="map"><iframe title="Karte" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Stampfenbachstrasse+103,+8006+Z%C3%BCrich&amp;z=16&amp;output=embed"></iframe></div>
+    <div class="map"><img src="img/map.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" loading="lazy"><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Route in Google Maps →">Route in Google Maps →</a></div>
   </div>
 </section>
 </main>
