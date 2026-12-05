@@ -301,6 +301,26 @@ footer .mark span{color:#F2EFEA}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
+/* Ein Hintergrund für alle Blöcke (Regel: keine wechselnden Blockfarben) */
+.hero,.sec-cream,.sec-paper,.dark,footer{background:var(--ivory);color:var(--ink)}
+.hero h1 em{color:#6f6253}
+.hero p.lead{color:var(--muted)}.hero p.lead b{color:var(--ink)}
+.hero .pic::before{border-color:rgba(14,14,15,.35)}
+.gift-tag{background:var(--noir);color:#F2EFEA;outline-color:rgba(195,196,200,.55)}
+.gift-tag small{color:var(--silver)}
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{border-left-color:var(--line)}
+.fact b{color:var(--ink)}.fact span{color:var(--muted)}
+.fact:hover{background:rgba(14,14,15,.03)}
+.dark .intro{color:var(--muted)}
+.tech{background:var(--line);border-color:var(--line)}
+.tcard{background:var(--paper)}.tcard:hover{background:#fff}
+.tcard .num{color:var(--silver-d)}.tcard h3{color:var(--ink)}.tcard .brand{color:var(--silver-d)}.tcard p{color:var(--ink)}
+.also{border-top-color:var(--line)}.also b{color:var(--ink)}.also span{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+footer .mark span{color:var(--ink)}footer .mark b{color:var(--silver-d)}
+footer a:hover{color:var(--ink)}
+
 /* Idee: Auftragskarte nach Mass */
 .howto{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:44px}
 .howto .intro{margin:0}
@@ -400,8 +420,8 @@ button.row{width:100%;text-align:left;background:none;border:0;border-bottom:1px
       <h1 data-en="Beauty,<br><em>made to measure.</em>">Schönheit,<br><em>nach Mass.</em></h1>
       <p class="lead" data-en="Face, body, eyes, hands – with <b>more than 20 years of experience</b>, modern technology and real care for every detail. Five minutes on foot from Zürich main station, with <b>free parking</b> in our courtyard.">Gesicht, Körper, Augen, Hände – mit <b>über 20 Jahren Erfahrung</b>, moderner Technik und viel Liebe zum Detail. Fünf Gehminuten vom Hauptbahnhof Zürich, mit <b>Gratis-Parkplatz</b> im Innenhof.</p>
       <div class="ctas">
-        <a class="btn btn-light" href="tel:+41442027700" data-en="Call 044 202 77 00">Anrufen · 044 202 77 00</a>
-        <a class="btn btn-line" href="#preise" data-en="Build your treatment">Behandlung zusammenstellen</a>
+        <a class="btn btn-dark" href="tel:+41442027700" data-en="Call 044 202 77 00">Anrufen · 044 202 77 00</a>
+        <a class="btn btn-ghost" href="#preise" data-en="Build your treatment">Behandlung zusammenstellen</a>
       </div>
     </div>
     <div class="pic"><span class="pic-cap" data-en="Our salon in Zürich">Unser Salon in Zürich</span>
@@ -462,7 +482,7 @@ button.row{width:100%;text-align:left;background:none;border:0;border-bottom:1px
 
 <section class="sec dark" id="technik">
   <div class="wrap">
-    <p class="eyebrow"><span class="label light" data-en="Technology">Technik</span></p>
+    <p class="eyebrow"><span class="label" data-en="Technology">Technik</span></p>
     <h2 class="h2 rv" data-en="Visible results, <em>no surgery</em>">Sichtbar straffer, <em>ohne OP</em></h2>
     <p class="intro rv" data-en="Devices and products that professionals use worldwide – and regular training so that we use them well.">Geräte und Produkte, mit denen Profis weltweit arbeiten – und laufende Weiterbildung, damit wir sie richtig einsetzen.</p>
     <div class="tech">
