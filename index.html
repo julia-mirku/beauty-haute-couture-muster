@@ -334,7 +334,6 @@ button.row{width:100%;text-align:left;background:none;border:0;border-bottom:1px
 .row .ask{color:var(--ink)}
 .row[aria-pressed="true"]{background:rgba(14,14,15,.045)}
 .row[aria-pressed="true"] .ask{opacity:1}
-.row[aria-pressed="true"] b::before{content:"✓ ";font-weight:600}
 .slip{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:14px;background:var(--noir);color:#F2EFEA;border:0;padding:14px 20px;cursor:pointer;outline:1px dashed rgba(195,196,200,.6);outline-offset:-6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(0);transition:transform .35s,box-shadow .3s;font:inherit}
 .slip[hidden]{display:none}
 .slip:hover{transform:translateY(-3px)}
@@ -526,49 +525,196 @@ p,.intro,.lead,.sub{text-wrap:pretty}
 }
 .h2,.hero h1,h3{text-wrap:balance}
 
+
+/* v12: Prüfpanel 05.12 */
+.kicker{display:inline-block;font:600 12.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.top.hide{box-shadow:none}
+.tel-ic{display:none}
+.ig,.burger{width:44px;height:44px}
+@media (max-width:440px){.ig{width:44px;height:44px}.burger{width:44px}.top .only-narrow{padding:0 14px}.mark span{font-size:18px}}
+@media (max-width:370px){.ig{width:44px;height:44px}.ig svg{width:20px;height:20px}.burger{width:44px}.mark span{font-size:15px}.top .wrap{gap:6px}
+  .top .only-narrow{width:44px;padding:0;border-radius:50%}.tel-ic{display:block}.tel-t{display:none}}
+/* Hero */
+.hero .ctas{align-items:center}
+.txt-link{color:var(--orchid);font-weight:600;font-size:15.5px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.txt-link:hover{text-decoration:underline;text-underline-offset:4px}
+.hero .pic{isolation:isolate}
+.hero .pic::before{z-index:-1}
+.gift-tag{left:-22px;bottom:-38px;max-width:210px;padding:13px 16px 12px;z-index:3}
+.gift-tag strong{font-size:34px}
+.gift-tag small{font-size:12px;letter-spacing:.13em}
+.label{font-size:12.5px}
+@media (max-width:900px){
+  .hero .pic{max-width:none;margin-right:14px}
+  .hero .pic::before{inset:14px -14px -14px 14px}
+  .gift-tag{left:12px;bottom:-30px;max-width:200px}
+}
+/* Fakten: Telefon 2×2, kompakt */
+@media (max-width:600px){
+  .facts .wrap{grid-template-columns:1fr 1fr;row-gap:0;column-gap:16px;padding:4px 0}
+  .fact,.fact:first-child,.fact:nth-child(even){display:block;padding:8px 0;border:0}
+  .fact b{font-size:22px;white-space:nowrap}.fact span{white-space:normal;display:block;font-size:14px;line-height:1.35}
+}
+/* Preisliste: sichtbares Plus, Online-Buchung je Zeile */
+.row{position:relative;grid-template-columns:1fr auto 34px;column-gap:16px;align-items:start;cursor:pointer}
+.row-add{position:absolute;inset:0;z-index:1;background:none;border:0;padding:0;margin:0;cursor:pointer;width:100%}
+.row-add:focus-visible{outline:2px solid #6b8cff;outline-offset:-2px}
+.row b{grid-column:1}
+.row em{grid-column:1}
+.row .pr{grid-column:2;grid-row:1/4}
+.row .plus{grid-column:3;grid-row:1/4;align-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--orchid);color:var(--orchid);font:500 19px/1 var(--sans);transition:background .2s,color .2s}
+.row[aria-pressed="true"] .plus{background:var(--orchid);color:#fff;font-size:15px}
+.row:hover .plus{background:var(--blush)}
+.row[aria-pressed="true"]:hover .plus{background:var(--orchid-d)}
+.row-book{grid-column:1;position:relative;z-index:2;justify-self:start;font-size:13.5px;font-weight:600;color:var(--orchid);text-decoration:none;margin-top:4px;padding:2px 0}
+.row-book:hover{text-decoration:underline;text-underline-offset:3px}
+.rows .row:last-child{border-bottom:0}
+@media (min-width:1181px){.rows .row:nth-last-child(2):nth-child(odd){border-bottom:0}}
+.show-all{display:block;width:100%;margin-top:10px;min-height:46px;background:none;border:1px solid var(--orchid);color:var(--orchid);font-weight:600;font-size:15px;cursor:pointer}
+.show-all:hover{background:var(--blush)}
+@media (max-width:600px){
+  .menu::before{display:none}
+  .row{grid-template-columns:1fr auto 32px;column-gap:12px}
+  .row b{grid-column:1;grid-row:1}
+  .row .pr{grid-column:2;grid-row:1/3;display:block;text-align:right;margin-top:0;align-self:start}
+  .row .pr small{display:block}
+  .row .plus{grid-column:3;grid-row:1/3;align-self:start}
+  .row em{grid-column:1/3}
+  .row-book{min-height:44px;display:inline-flex;align-items:center;margin-top:0;font-size:14px}
+  .rows.cut .row.more{display:none}
+  .menu{padding:6px 14px 16px}
+  .row{margin:0;padding:14px 0}
+  .row b,.row em{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;min-width:0}
+  .rows.cut .row:nth-child(4){border-bottom:0}
+}
+@media (max-width:370px){.row{grid-template-columns:minmax(0,1fr) auto 28px;column-gap:8px}.row .plus{width:28px;height:28px}.row .pr{font-size:18px}}
+@media (min-width:1021px) and (max-width:1200px){.top .wrap{gap:14px}.nav{gap:0}.nav a{padding:8px 9px;font-size:14.5px}.top .btn{padding:0 14px}}
+.chip,.steps span,.z-full b,.z-full span{white-space:nowrap}
+@media (max-width:370px){.tcard h3{font-size:26px}}
+/* Schritte ohne Rahmen */
+.steps{border:0;gap:18px;width:auto}
+.steps li{border-left:0;padding:0}
+@media (max-width:860px){.steps li{padding:0}}
+/* Haarentfernung */
+.m-ask{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--orchid);font-weight:600;font-size:15px;text-decoration:none}
+.m-ask:hover{text-decoration:underline;text-underline-offset:4px}
+.method{display:flex;flex-direction:column}.method .m-ask{margin-top:auto;padding-top:10px}
+/* Waxing-Rechner: Titel über allem, Panel nach Inhalt, Ganzkörper als breite Leiste */
+.planner .pl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap;background:none;box-shadow:none;padding:0}
+.pl-head .who{margin:0}
+.who button{min-height:44px}
+#zones{display:block;columns:2;column-gap:14px}
+.zgroup{break-inside:avoid;margin:0 0 14px}
+.zg-t{all:unset;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;pointer-events:none}
+.zg-t i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--orchid);color:#fff;font-size:11px;letter-spacing:0;margin-left:6px;vertical-align:1px}
+.z-full{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;width:100%;text-align:left;background:#FAF1F2;border:1px solid #EAD6DB;border-radius:10px;padding:14px 18px;cursor:pointer;font:inherit;color:var(--ink);transition:background .2s,border-color .2s}
+.z-full b{font:500 20px/1.2 var(--serif);color:var(--orchid)}
+.z-full span{color:var(--muted);font-size:15px}
+.z-full strong{margin-left:auto;font:500 20px/1 var(--serif);white-space:nowrap}
+.z-full:hover{border-color:var(--orchid)}
+.z-full[aria-pressed="true"]{background:var(--orchid);border-color:var(--orchid);color:#fff}
+.z-full[aria-pressed="true"] b,.z-full[aria-pressed="true"] span{color:#fff}
+@media (min-width:901px){
+  .planner{grid-template-areas:"h h" "z s";grid-template-rows:auto auto;row-gap:26px;align-items:start}
+  .wax-side{position:sticky;top:96px;align-self:start;outline:1px dashed var(--gold);outline-offset:-10px;box-shadow:none;padding-top:30px}
+  .wax-list{flex:none}
+}
+@media (max-width:900px){
+  .zg-t{pointer-events:auto;display:flex;align-items:center;width:100%;min-height:44px;cursor:pointer;box-sizing:border-box}
+  .zg-t::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+  .zgroup.open .zg-t::after{transform:rotate(-135deg) translateY(-2px)}
+  .zgroup{padding:4px 14px}
+  .zgroup h4{margin:0}
+  .zgroup .chips{display:none;padding:2px 0 12px}
+  .zgroup.open .chips{display:flex}
+  #zones{columns:auto}
+  .pl-zones,.planner>*{min-width:0}
+  .zgroup{margin-bottom:8px}
+  .planner:not(.picked) .wax-side{display:none}
+  .chip{min-height:44px}
+}
+/* Technik */
+.tech-img figcaption a.label{text-decoration:none}
+.tech-img figcaption a.label:hover{background:#fff}
+.also{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.also b{flex-basis:100%;margin-bottom:2px}
+.also-chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;color:var(--ink);font-size:15px;transition:border-color .2s}
+.also-chip span{color:var(--ink)!important}
+.also-chip i{font-style:normal;font-weight:600;color:var(--orchid);white-space:nowrap}
+.also-chip:hover{border-color:var(--orchid)}
+.tcard a{min-height:44px}
+/* Gutschein: Karte 16:10, unten bündig mit der Textspalte */
+@media (min-width:901px){
+  .voucher{align-items:end}
+  .voucher>.rv{display:block}
+  .card{aspect-ratio:16/10;height:auto}
+}
+@media (max-width:900px){.voucher>div:last-child{order:-1}}
+@media (max-width:600px){.ctas2 .btn{flex:1 1 100%}}
+/* Kontakt, Fusszeile, Tippflächen */
+.f-info{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+footer nav{gap:8px 22px}
+@media (max-width:600px){
+  .mail,.map-open,footer a,.reason a{display:inline-flex;align-items:center;min-height:44px}
+  .big-tel{min-height:44px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:14px}
+}
+
+
+@media (min-width:901px){.z-full{grid-area:f}.planner{grid-template-areas:"h h" "z s" "f f";row-gap:18px}.planner .pl-head{margin-bottom:8px}}
+@media (max-width:900px){.planner .z-full{order:2}.planner .wax-side{order:3}}
+@media (min-width:601px) and (max-width:900px){.map{min-height:600px}.map img{object-position:50% 60%}}
+@media (max-width:900px){.hero .pic{justify-self:stretch;width:auto}}
+@media (min-width:1181px){.planner{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:18px 40px}#zones{columns:3}}
+@media (min-width:901px) and (max-width:1180px){.planner{grid-template-columns:1fr;grid-template-areas:"h" "z" "f" "s"}#zones{columns:3}.wax-side{position:relative;top:0}}
+@media (min-width:901px){.fact b{font-size:34px}.fact span{font-size:15.5px}.fact{padding-top:26px;padding-bottom:28px}}
+@media (max-width:1020px){.top .btn{min-height:44px}.top .mark{padding:5px 0}}
+@media (max-width:370px){.steps{gap:12px}.steps span{font-size:14px}}
+.wax-list .empty small{display:block;margin-top:6px;font-size:14px;color:var(--orchid)}
+.map-open{left:auto;right:16px}
+@media (max-width:600px){.map-open{left:auto;right:10px}.map img{object-position:100% 40%;transform:scale(1.3);transform-origin:100% 45%}}
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid #6b8cff;outline-offset:2px}
 /* v11: Instagram in der Kopfzeile */
-.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--orchid);border:1px solid var(--blush2);background:#fff;transition:background .2s,color .2s}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;color:var(--orchid);border:1px solid var(--blush2);background:#fff;transition:background .2s,color .2s}
 .ig:hover,.ig:focus-visible{background:var(--orchid);color:#fff}
 @media (max-width:1020px){.ig{margin-left:auto}.top .only-narrow{margin-left:0!important}}
-@media (max-width:440px){.top .wrap{gap:7px}.ig{width:36px;height:36px}.mark span{font-size:18px}.top .only-narrow{padding:0 13px}.burger{width:36px}}
-@media (max-width:370px){.ig{width:34px;height:34px}.ig svg{width:18px;height:18px}.mark span{font-size:14.5px}.top .wrap{gap:5px}.top .only-narrow{padding:0 10px}.burger{width:32px}}
+@media (max-width:440px){.top .wrap{gap:7px}}
 </style>
 </head>
 <body>
 
-<div class="mk-hinweis" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')" data-en="Website draft by &lt;a class=&quot;jr-link&quot; href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · preview only.&lt;span class=&quot;mk-long&quot;&gt; Like this draft? We can put it on your existing address – the link stays the same, only the look changes.&lt;/span&gt;">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht.<span class="mk-long"> Gefällt Ihnen der Entwurf? Wir setzen ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
+<div class="mk-hinweis" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')" data-en="Website draft by &lt;a class=&quot;jr-link&quot; href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · preview only.&lt;span class=&quot;mk-long&quot;&gt; Like this draft? We can put it live at your existing address – the link stays the same, only the look changes.&lt;/span&gt;">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht.<span class="mk-long"> Gefällt Ihnen der Entwurf? Auf Wunsch schalten wir ihn unter Ihrer bestehenden Adresse auf – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="mark" href="#start" aria-label="Beauty Haute Couture"><b>BEAUTY</b><span>HAUTE COUTURE</span></a>
-    <nav class="nav" aria-label="Hauptmenü">
+    <nav class="nav" aria-label="Hauptmenü" data-en-aria="Main menu">
       <a href="#preise" data-en="Treatments">Behandlungen</a>
       <a href="#preise" data-en="Prices">Preise</a>
-      <a href="#haarfrei" data-en="Hair removal">Haarfrei</a>
+      <a href="#haarfrei" data-en="Hair removal">Haarentfernung</a>
       <a href="#gutschein" data-en="Gift card">Gutschein</a>
       <a href="#salon" data-en="Salon">Salon</a>
     </nav>
-    <div class="lang" role="group" aria-label="Sprache"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <div class="lang" role="group" aria-label="Sprache" data-en-aria="Language"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <a class="ig" href="https://www.instagram.com/beauty.haute.couture.gmbh/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a class="btn btn-light only-wide" href="#kontakt" data-en="Book">Termin</a><a class="btn btn-light only-narrow" href="tel:+41442027700" data-en="Call">Anrufen</a>
-    <button class="burger" type="button" aria-label="Menü" aria-expanded="false" id="burger"><i></i><i></i><i></i></button>
+    <a class="btn btn-light only-wide" href="#kontakt" data-en="Request appointment">Termin anfragen</a><a class="btn btn-light only-narrow" href="tel:+41442027700" aria-label="Anrufen" data-en-aria="Call"><svg class="tel-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="tel-t" data-en="Call">Anrufen</span></a>
+    <button class="burger" type="button" aria-label="Menü" data-en-aria="Menu" aria-expanded="false" id="burger"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <div class="sheet" id="sheet" aria-hidden="true">
-  <button class="x" type="button" aria-label="Schliessen" id="sheetX">×</button>
+  <button class="x" type="button" aria-label="Schliessen" data-en-aria="Close" id="sheetX">×</button>
   <a href="#preise" data-en="Treatments">Behandlungen</a>
   <a href="#preise" data-en="Prices">Preise</a>
-  <a href="#haarfrei" data-en="Hair removal">Haarfrei</a>
+  <a href="#haarfrei" data-en="Hair removal">Haarentfernung</a>
   <a href="#gutschein" data-en="Gift card">Gutschein</a>
   <a href="#salon" data-en="Salon">Salon</a>
   <a href="#kontakt" data-en="Contact">Kontakt</a>
-  <div class="lang" role="group" aria-label="Sprache"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <div class="lang" role="group" aria-label="Sprache" data-en-aria="Language"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </div>
 
 <main>
@@ -577,17 +723,18 @@ p,.intro,.lead,.sub{text-wrap:pretty}
     <div>
       <span class="label" data-en="Beauty salon · Zürich">Kosmetikstudio · Zürich</span>
       <h1 data-en="Beauty,<br><em>made to measure.</em>">Schönheit,<br><em>nach Mass.</em></h1>
-      <p class="lead" data-en="Face, body, eyes, hands – with <b>more than 20 years of experience</b>, modern technology and real care for every detail. Five minutes on foot from Zürich main station, with <b>free parking</b> in our courtyard.">Gesicht, Körper, Augen, Hände – mit <b>über 20 Jahren Erfahrung</b>, moderner Technik und viel Liebe zum Detail. Fünf Gehminuten vom Hauptbahnhof Zürich, mit <b>Gratis-Parkplatz</b> im Innenhof.</p>
+      <p class="lead" data-en="Face, body, eyes, hands – with modern technology and meticulous attention to detail. A five-minute walk from Zürich main station, with <b>free parking</b> in our courtyard.">Gesicht, Körper, Augen, Hände – mit moderner Technik und viel Liebe zum Detail. Fünf Gehminuten vom Hauptbahnhof Zürich, mit <b>Gratis‑Parkplätzen</b> im Innenhof.</p>
       <div class="ctas">
-        <a class="btn btn-dark" href="tel:+41442027700" data-en="Call 044 202 77 00">Anrufen · 044 202 77 00</a>
-        <a class="btn btn-ghost" href="#preise" data-en="Build your treatment">Behandlung zusammenstellen</a>
+        <a class="btn btn-dark" href="https://www.beautyhautecouture.ch/online-booking-behandlungen" target="_blank" rel="noopener" data-en="Book an appointment">Termin buchen</a>
+        <a class="btn btn-ghost" href="tel:+41442027700" data-en="Call 044 202 77 00">Anrufen · 044 202 77 00</a>
+        <a class="txt-link" href="#preise" data-en="Build your treatment →">Behandlung zusammenstellen →</a>
       </div>
     </div>
     <div class="pic"><span class="pic-cap" data-en="Our salon in Zürich">Unser Salon in Zürich</span>
-      <img src="img/salon.jpg" alt="Empfang und Behandlungsplätze im Salon Beauty Haute Couture in Zürich" width="640" height="480" fetchpriority="high">
+      <img src="img/salon.jpg" alt="Empfang und Behandlungsplätze im Salon Beauty Haute Couture in Zürich" data-en-alt="Reception and treatment area at Beauty Haute Couture in Zürich" width="640" height="480" fetchpriority="high">
       <div class="gift-tag">
         <small data-en="Welcome gift">Willkommensgeschenk</small>
-        <strong>20 %</strong>
+        <strong data-en="20%">20 %</strong>
         <span data-en="voucher for new clients.">Gutschein für Neukundinnen und Neukunden.</span>
       </div>
     </div>
@@ -595,9 +742,9 @@ p,.intro,.lead,.sub{text-wrap:pretty}
   <div class="facts">
     <div class="wrap">
       <div class="fact"><b>20+</b><span data-en="years in beauty">Jahre Erfahrung</span></div>
-      <div class="fact"><b data-en="5 min">5 Min.</b><span data-en="from Zürich HB on foot">zu Fuss vom HB</span></div>
-      <div class="fact"><b data-en="Free">Gratis</b><span data-en="parking in the courtyard">Parkplatz im Innenhof</span></div>
-      <div class="fact"><b data-en="Tue–Sat">Di–Sa</b><span data-en="Tue–Fri until 8 pm">Di–Fr bis 20 Uhr</span></div>
+      <div class="fact"><b data-en="5 min">5 Min.</b><span data-en="walk from Zürich main&amp;nbsp;station">zu Fuss vom HB</span></div>
+      <div class="fact"><b data-en="Free">Gratis</b><span data-en="parking in the&amp;nbsp;courtyard">Parkplätze im&nbsp;Innenhof</span></div>
+      <div class="fact"><b data-en="Tue–Sat">Di–Sa</b><span data-en="Tue–Fri&amp;nbsp;10&amp;nbsp;am–8&amp;nbsp;pm · Sat&amp;nbsp;10&amp;nbsp;am–6&amp;nbsp;pm">Di–Fr&nbsp;10–20 · Sa&nbsp;10–18</span></div>
     </div>
   </div>
 </section>
@@ -606,11 +753,11 @@ p,.intro,.lead,.sub{text-wrap:pretty}
 
 <section class="sec sec-cream" id="preise">
   <div class="wrap">
-    <p class="eyebrow"><span class="label" data-en="Made to measure">Nach Mass</span></p>
-    <h2 class="h2 rv" data-en="Your treatment, <em>tailored</em>">Ihre Behandlung, <em>nach Mass</em></h2>
+    <p class="eyebrow"><span class="kicker" data-en="Prices &amp; treatments">Preise &amp; Behandlungen</span></p>
+    <h2 class="h2 rv" data-en="Put together <em>your treatment</em>">Stellen Sie <em>Ihre Behandlung</em> zusammen</h2>
     <div class="howto rv">
-      <p class="intro" data-en="Like in a couture atelier: every treatment goes onto your <b>order card</b> with one click. Price and time add up by themselves – and the finished card reaches us as an appointment request.">Wie im Couture-Atelier: Jede Behandlung kommt mit einem Klick auf Ihre <b>Auftragskarte</b>. Preis und Dauer rechnen sich von selbst – und die fertige Karte erreicht uns als Terminanfrage.</p>
-      <ol class="steps"><li><b>01</b><span data-en="Selection">Auswahl</span></li><li><b>02</b><span data-en="Order card">Auftragskarte</span></li><li><b>03</b><span data-en="Request">Anfrage</span></li></ol>
+      <p class="intro" data-en="Like in a couture atelier: one click puts each treatment on your <b>treatment card</b>. Price and time add up automatically – and the finished card reaches us as a booking request.">Wie im Couture-Atelier: Mit einem Klick kommt jede Behandlung auf Ihre <b>Auftragskarte</b>. Preis und Dauer werden automatisch zusammengezählt – die fertige Karte senden Sie uns einfach als Terminanfrage.</p>
+      <ol class="steps"><li><b>01</b><span data-en="Choose">Auswählen</span></li><li><b>02</b><span data-en="Check">Prüfen</span></li><li><b>03</b><span data-en="Send request">Anfrage senden</span></li></ol>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="menu" id="menu"></div>
@@ -619,22 +766,22 @@ p,.intro,.lead,.sub{text-wrap:pretty}
 
 <section class="sec sec-paper" id="haarfrei">
   <div class="wrap">
-    <p class="eyebrow"><span class="label" data-en="Hair-free concept">Haarfrei-Konzept</span></p>
-    <h2 class="h2 rv" data-en="Smooth skin, <em>three ways</em>">Glatte Haut, <em>drei Wege</em></h2>
-    <p class="intro rv" data-en="Our premium hair-free concept: laser, electrolysis or wax – for women, men and teenagers.">Unser Premium-Haarfrei-Konzept: Laser, Elektrolyse oder Wachs – für Damen, Herren und Teenager.</p>
+    <p class="eyebrow"><span class="kicker" data-en="Hair removal">Haarfrei-Konzept</span></p>
+    <h2 class="h2 rv" data-en="Smooth skin, <em>three ways</em>">Drei Wege zu <em>glatter Haut</em></h2>
+    <p class="intro rv" data-en="Premium hair removal, three ways: laser, electrolysis or wax – for women, men and teenagers.">Unser Premium-Haarfrei-Konzept: Laser, Elektrolyse oder Wachs – für Damen, Herren und Jugendliche.</p>
     <div class="methods">
-      <div class="method rv"><small data-en="Method 1">Methode 1</small><h3 data-en="Laser">Laser</h3><p class="brand">Primelase · Cocoon Medical</p><p data-en="Premium laser hair removal. Price on request.">Premium-Laser-Haarentfernung. Preis auf Anfrage.</p></div>
-      <div class="method rv"><small data-en="Method 2">Methode 2</small><h3 data-en="Electrolysis">Elektrolyse</h3><p class="brand">Apilus xCell Pro</p><p data-en="Needle epilation with Apilus xCell Pro. Price on request.">Nadelepilation mit Apilus xCell Pro. Preis auf Anfrage.</p></div>
-      <div class="method rv"><small data-en="Method 3">Methode 3</small><h3 data-en="Waxing">Waxing</h3><p class="brand">Lycon · Australien</p><p data-en="Elastic wax from natural beeswax with aromatic oils – works from 1 mm hair length, gentle even on sensitive areas.">Elastisches Wachs aus natürlichem Bienenwachs mit aromatischen Ölen – schon ab 1 mm Haarlänge, sanft auch an empfindlichen Stellen.</p></div>
+      <div class="method rv"><small data-en="Method 1">Methode 1</small><h3 data-en="Laser">Laser</h3><p class="brand">Primelase · Cocoon Medical</p><p data-en="Permanent hair removal with a premium laser. Price on request.">Dauerhafte Haarentfernung mit Premium-Laser. Preis auf Anfrage.</p><a class="m-ask" href="mailto:info@beautyhautecouture.ch?subject=Beratung%20Laser-Haarentfernung" data-en="Ask for a consultation →">Beratung anfragen →</a></div>
+      <div class="method rv"><small data-en="Method 2">Methode 2</small><h3 data-en="Electrolysis">Elektrolyse</h3><p class="brand">Apilus xCell Pro</p><p data-en="Permanent hair removal, hair by hair – needle epilation with Apilus xCell Pro. Price on request.">Dauerhafte Haarentfernung Haar für Haar – Nadelepilation mit Apilus xCell Pro. Preis auf Anfrage.</p><a class="m-ask" href="mailto:info@beautyhautecouture.ch?subject=Beratung%20Elektrolyse" data-en="Ask for a consultation →">Beratung anfragen →</a></div>
+      <div class="method rv"><small data-en="Method 3">Methode 3</small><h3 data-en="Waxing">Waxing</h3><p class="brand" data-en="Lycon · Australia · No. 1 worldwide">Lycon · Australien · Nr. 1 weltweit</p><p data-en="Elastic wax made from natural beeswax with aromatic oils – grips hair from just 1 mm, gentle even on sensitive areas.">Elastisches Wachs aus natürlichem Bienenwachs mit aromatischen Ölen – schon ab 1 mm Haarlänge, sanft auch an empfindlichen Stellen.</p></div>
     </div>
 
     <div class="planner">
       <div class="pl-head">
-        <h3 data-en="Waxing calculator">Waxing-Rechner</h3>
-        <p class="sub" data-en="Click every zone you want – the calculator adds it all up and automatically suggests the cheaper complete zone.">Klicken Sie alle Zonen an, die Sie möchten – der Rechner zählt alles zusammen und schlägt die günstigere Komplett-Zone automatisch vor.</p>
+        <div><h3 data-en="Waxing calculator">Waxing-Rechner</h3>
+        <p class="sub" data-en="Choose your zones – the calculator adds them up and tells you when a full zone works out cheaper.">Klicken Sie alle gewünschten Zonen an – der Rechner zählt alles zusammen und schlägt automatisch vor, wenn eine ganze Zone günstiger ist.</p></div>
+        <div class="who" role="group" aria-label="Für" data-en-aria="For"><button type="button" data-who="f" aria-pressed="true" data-en="Women">Damen</button><button type="button" data-who="m" aria-pressed="false" data-en="Men">Herren</button></div>
       </div>
       <div class="pl-zones">
-        <div class="who" role="group" aria-label="Für"><button type="button" data-who="f" aria-pressed="true" data-en="Women">Damen</button><button type="button" data-who="m" aria-pressed="false" data-en="Men">Herren</button></div>
         <div id="zones"></div>
       </div>
       <aside class="wax-side" aria-live="polite">
@@ -645,31 +792,32 @@ p,.intro,.lead,.sub{text-wrap:pretty}
         <p class="wax-hint" id="waxHint"></p>
         <div class="wax-deals" id="waxDeals"></div>
         <button type="button" class="btn btn-ghost wax-swap" id="waxSwap" data-add="w:5-0" hidden data-en="Switch to full body · CHF 360">Zu Ganzkörper wechseln · CHF 360</button>
-        <button type="button" class="btn btn-dark" data-open data-en="Open order card">Auftragskarte öffnen</button>
+        <button type="button" class="btn btn-dark" data-open data-en="Open treatment card">Auftragskarte öffnen</button>
       </aside>
+      <button type="button" class="z-full" data-add="w:5-0" aria-pressed="false"></button>
     </div>
   </div>
 </section>
 
 <section class="sec dark" id="technik">
   <div class="wrap">
-    <p class="eyebrow"><span class="label" data-en="Technology">Technik</span></p>
+    <p class="eyebrow"><span class="kicker" data-en="Technology">Technik</span></p>
     <h2 class="h2 rv" data-en="Visible results, <em>no surgery</em>">Sichtbar straffer, <em>ohne OP</em></h2>
-    <p class="intro rv" data-en="Devices and products that professionals use worldwide – and regular training so that we use them well.">Geräte und Produkte, mit denen Profis weltweit arbeiten – und laufende Weiterbildung, damit wir sie richtig einsetzen.</p>
+    <p class="intro rv" data-en="Devices and products trusted by professionals worldwide – and regular training so we get the very best out of them.">Geräte und Produkte, mit denen Profis weltweit arbeiten – und laufende Weiterbildung, damit wir sie richtig einsetzen.</p>
     <div class="tech">
-      <div class="tcard rv"><span class="num">I</span><h3>LPG Endermologie</h3><p class="brand" data-en="Face &amp; body · France">Gesicht &amp; Körper · Frankreich</p><p data-en="Painless mechanical massage with rollers and gentle suction. It loosens tension, supports lymph flow and stimulates the skin's own collagen – for firmer, smoother skin.">Schmerzfreie Massage mit Rollen und sanftem Sog. Sie löst Verspannungen, unterstützt den Lymphfluss und regt das hauteigene Kollagen an – für straffere, glattere Haut.</p><a href="mailto:info@beautyhautecouture.ch?subject=LPG%20Endermologie" data-en="Ask about LPG →">Zu LPG anfragen →</a></div>
-      <div class="tcard rv"><span class="num">II</span><h3>ACCOR</h3><p class="brand">Cosmetic Corrector</p><p data-en="A world first in plasma technology: skin tightening without surgery. As seen on TV.">Weltneuheit mit Plasma-Technologie: Hautstraffung ohne OP. Bekannt aus dem TV.</p><a href="mailto:info@beautyhautecouture.ch?subject=ACCOR%20Hautstraffung" data-en="Ask about ACCOR →">Zu ACCOR anfragen →</a></div>
-      <div class="tcard rv"><span class="num">III</span><h3>BBGlow</h3><p class="brand" data-en="45 min · CHF 220">45 Min. · CHF 220</p><p data-en="An even, radiant complexion with a foundation effect – and softer dark circles under the eyes.">Ein ebenmässiger, strahlender Teint mit Foundation-Effekt – und sanft gemilderte Augenringe.</p><a href="mailto:info@beautyhautecouture.ch?subject=BBGlow" data-en="Book BBGlow →">BBGlow anfragen →</a></div>
+      <div class="tcard rv"><span class="num">I</span><h3>LPG Endermologie</h3><p class="brand" data-en="Face &amp; body · France">Gesicht &amp; Körper · Frankreich</p><p data-en="Painless mechanical massage with rollers and gentle suction. It loosens tension, supports lymph flow and stimulates the skin's own collagen – for firmer, smoother skin.">Schmerzfreie Massage mit Rollen und sanftem Sog. Sie löst Verspannungen, unterstützt den Lymphfluss und regt das hauteigene Kollagen an – für straffere, glattere Haut.</p><a href="mailto:info@beautyhautecouture.ch?subject=LPG%20Endermologie" data-en="Ask about LPG →">LPG anfragen →</a></div>
+      <div class="tcard rv"><span class="num">II</span><h3>ACCOR</h3><p class="brand">Cosmetic Corrector</p><p data-en="Skin tightening without surgery. As seen on TV.">Hautstraffung ohne OP. Bekannt aus dem TV.</p><a href="mailto:info@beautyhautecouture.ch?subject=ACCOR%20Hautstraffung" data-en="Ask about ACCOR →">ACCOR anfragen →</a></div>
+      <div class="tcard rv"><span class="num">III</span><h3>BBGlow</h3><p class="brand" data-en="45 min · CHF 220">45 Min. · CHF 220</p><p data-en="An even, radiant complexion with a foundation effect – and softer dark circles under the eyes.">Ein ebenmässiger, strahlender Teint mit Foundation-Effekt – und sanft gemilderte Augenringe.</p><a href="mailto:info@beautyhautecouture.ch?subject=BBGlow" data-en="Ask about BBGlow →">BBGlow anfragen →</a></div>
     </div>
     <div class="tech-img">
-      <figure><img src="img/koerper.jpg" alt="EMS-Körperstraffung" width="1000" height="666" loading="lazy"><figcaption><span class="label light" data-en="EMS body toning">EMS-Körperstraffung</span></figcaption></figure>
-      <figure><img src="img/massage.jpg" alt="Gesichtsmassage" width="1000" height="667" loading="lazy"><figcaption><span class="label light" data-en="Face massage">Gesichtsmassage</span></figcaption></figure>
+      <figure><img src="img/koerper.jpg" alt="EMS-Körperstraffung" data-en-alt="EMS body toning" width="1000" height="666" loading="lazy"><figcaption><a class="label light" href="#preise" data-tab="koerper" data-en="EMS body toning · 45&amp;nbsp;min · CHF&amp;nbsp;80&amp;nbsp;→">EMS-Körperstraffung · 45&nbsp;Min. · CHF&nbsp;80&nbsp;→</a></figcaption></figure>
+      <figure><img src="img/massage.jpg" alt="Gesichtsmassage" data-en-alt="Facial massage" width="1000" height="667" loading="lazy"><figcaption><a class="label light" href="#preise" data-tab="gesicht" data-en="Anti-ageing facial massage · 45&amp;nbsp;min · CHF&amp;nbsp;160&amp;nbsp;→">Anti-Age-Gesichtsmassage · 45&nbsp;Min. · CHF&nbsp;160&nbsp;→</a></figcaption></figure>
     </div>
     <div class="also">
-      <b data-en="Also for you:">Ausserdem für Sie:</b>
-      <span data-en="Body massage by a medical masseur">Körpermassage durch medizinischen Masseur</span>
-      <span data-en="Detox programme &amp; nutrition advice">Detox-Programm &amp; Ernährungsberatung</span>
-      <span data-en="Goldeneye dermapigmentation">Dermapigmentierung Goldeneye</span>
+      <b data-en="Also available:">Ausserdem für Sie:</b>
+      <a class="also-chip" href="mailto:info@beautyhautecouture.ch?subject=K%C3%B6rpermassage"><span data-en="Body massage by a qualified medical massage therapist">Körpermassage durch einen medizinischen Masseur</span> <i data-en="ask →">anfragen →</i></a>
+      <a class="also-chip" href="mailto:info@beautyhautecouture.ch?subject=Detox-Programm"><span data-en="Detox programme &amp; nutrition advice">Detox-Programm &amp; Ernährungsberatung</span> <i data-en="ask →">anfragen →</i></a>
+      <a class="also-chip" href="mailto:info@beautyhautecouture.ch?subject=Dermapigmentierung%20Goldeneye"><span data-en="Goldeneye dermapigmentation">Dermapigmentierung Goldeneye</span> <i data-en="ask →">anfragen →</i></a>
     </div>
   </div>
 </section>
@@ -686,31 +834,30 @@ p,.intro,.lead,.sub{text-wrap:pretty}
     <div>
       <p class="eyebrow"><span class="label" data-en="Gift card">Geschenkgutschein</span></p>
       <h2 class="h2" data-en="A gift <em>with style</em>">Ein Geschenk <em>mit Stil</em></h2>
-      <p class="intro" style="margin-bottom:0" data-en="For a birthday, Christmas or just because – the amount is up to you.">Zum Geburtstag, zu Weihnachten oder einfach so – der Betrag ist frei wählbar.</p>
+      <p class="intro" style="margin-bottom:0" data-en="For a birthday, Christmas or just because – choose any amount from CHF 50 to 3,000.">Zum Geburtstag, zu Weihnachten oder einfach so – Betrag von CHF 50 bis 3’000 wählbar.</p>
       <div class="amounts" id="amounts"></div>
-      <div class="ctas2"><a class="btn btn-dark" id="voucherBuy" href="https://www.beautyhautecouture.ch/geschenkgutschein" target="_blank" rel="noopener" data-en="Buy online">Online kaufen</a><button class="btn btn-ghost" type="button" id="voucherAdd" data-en="Add to order card">Auf die Auftragskarte</button></div>
-      <p class="small" data-en="From CHF 50 to CHF 3,000.">Von CHF 50 bis CHF 3’000.</p>
+      <div class="ctas2"><a class="btn btn-dark" id="voucherBuy" href="https://www.beautyhautecouture.ch/geschenkgutschein" target="_blank" rel="noopener" data-en="Buy online">Online kaufen</a><button class="btn btn-ghost" type="button" id="voucherAdd" data-en="Add to treatment card">Auf die Auftragskarte</button></div>
     </div>
   </div>
 </section>
 
 <section class="sec sec-paper" id="salon">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow"><span class="label" data-en="Our salon">Unser Salon</span></p><h2 class="h2 rv" data-en="Black, silver, <em>white orchids</em>">Schwarz, Silber, <em>weisse Orchideen</em></h2></div>
+    <div class="sec-head"><p class="eyebrow"><span class="kicker" data-en="Our salon">Unser Salon</span></p><h2 class="h2 rv" data-en="Black, silver, <em>white orchids</em>">Schwarz, Silber, <em>weisse Orchideen</em></h2></div>
   <div class="salon">
     <figure class="rv">
-      <div class="fr"><img src="img/hero.jpg" alt="Augenbrauen-Styling" width="1500" height="1000" loading="lazy"></div>
+      <div class="fr"><img src="img/hero.jpg" alt="Augenbrauen-Styling" data-en-alt="Brow styling" width="1500" height="1000" loading="lazy"></div>
       <figcaption data-en="Precision down to the last detail.">Präzision bis ins Detail.</figcaption>
     </figure>
     <div>
-      <p class="intro rv" style="margin-bottom:0" data-en="A stylish interior, spotless cleanliness and a cosy, homely atmosphere – with individual care for every client. And above all: love for people and for our work.">Stilvolles Interieur, Sauberkeit und eine gemütliche, heimelige Atmosphäre – mit individueller Betreuung für jede Kundin und jeden Kunden. Und das Wichtigste: Liebe zu Menschen und zur Arbeit.</p>
+      <p class="intro rv" style="margin-bottom:0" data-en="A stylish interior, spotless cleanliness and a cosy atmosphere – with individual care for every client. And above all, a genuine love of people and of what we do.">Stilvolles Interieur, makellose Sauberkeit und eine gemütliche Atmosphäre – mit persönlicher Betreuung für jede Kundin und jeden Kunden. Und das Wichtigste: Freude an den Menschen und an unserer Arbeit.</p>
       <div class="reasons">
-        <div class="reason"><b data-en="20+ years">20+ Jahre</b><span data-en="experience in the beauty industry">Erfahrung in der Beauty-Branche</span></div>
+        <div class="reason"><b data-en="Book online">Online buchen</b><span><a href="https://www.beautyhautecouture.ch/online-booking-behandlungen" target="_blank" rel="noopener" data-en="each treatment straight in the calendar">jede Behandlung direkt im Kalender</a></span></div>
         <div class="reason"><b data-en="Always learning">Immer dazulernen</b><span data-en="regular training and further education">laufende Aus- und Weiterbildung</span></div>
-        <div class="reason"><b data-en="Top brands">Starke Marken</b><span>LPG, Lycon, OPI, Xtreme Lashes</span></div>
-        <div class="reason"><b data-en="For everyone">Für alle</b><span data-en="women, men and teenagers">Damen, Herren und Teenager</span></div>
+        <div class="reason"><b data-en="Top brands">Starke Marken</b><span>LPG, Lycon, OPI, Xtreme Lashes, InLei, Refectocil,&nbsp;BrowXenna</span></div>
+        <div class="reason"><b data-en="For everyone">Für alle</b><span data-en="women, men and teenagers">Damen, Herren und Jugendliche</span></div>
         <div class="reason"><b data-en="Personal care">Persönlich</b><span data-en="every treatment tailored to you">jede Behandlung auf Sie abgestimmt</span></div>
-        <div class="reason"><b data-en="Easy to reach">Gut erreichbar</b><span data-en="central, with free parking">zentral, mit Gratis-Parkplatz</span></div>
+        <div class="reason"><b data-en="Easy to reach">Gut erreichbar</b><span data-en="central, with free parking">zentral, mit Gratis-Parkplätzen</span></div>
       </div>
     </div>
   </div>
@@ -719,55 +866,61 @@ p,.intro,.lead,.sub{text-wrap:pretty}
 
 <section class="sec sec-cream" id="kontakt">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow"><span class="label" data-en="Contact">Kontakt</span></p><h2 class="h2" data-en="We look forward <em>to seeing you</em>">Wir freuen uns <em>auf Sie</em></h2></div>
+    <div class="sec-head"><p class="eyebrow"><span class="kicker" data-en="Contact">Kontakt</span></p><h2 class="h2" data-en="We look forward <em>to seeing you</em>">Wir freuen uns <em>auf Sie</em></h2></div>
   <div class="contact">
     <div>
       <a class="big-tel" href="tel:+41442027700">044 202 77 00</a>
       <a class="mail" href="mailto:info@beautyhautecouture.ch">info@beautyhautecouture.ch</a>
       <div class="hours" id="hours">
-        <div data-d="2,3,4,5"><span data-en="Tuesday – Friday">Dienstag – Freitag</span><span>10.00 – 20.00</span></div>
-        <div data-d="6"><span data-en="Saturday">Samstag</span><span>10.00 – 18.00</span></div>
+        <div data-d="2,3,4,5"><span data-en="Tuesday – Friday">Dienstag – Freitag</span><span data-en="10 am – 8 pm">10.00–20.00 Uhr</span></div>
+        <div data-d="6"><span data-en="Saturday">Samstag</span><span data-en="10 am – 6 pm">10.00–18.00 Uhr</span></div>
         <div data-d="0,1"><span data-en="Sunday &amp; Monday">Sonntag &amp; Montag</span><span data-en="closed">geschlossen</span></div>
       </div>
-      <p class="addr">Beauty Haute Couture GmbH · Stampfenbachstrasse&nbsp;103 · 8006&nbsp;Zürich</p>
+      <p class="addr">Beauty Haute Couture GmbH<br>Stampfenbachstrasse&nbsp;103&nbsp;· 8006&nbsp;Zürich</p>
       <ul class="way">
         <li><b data-en="On foot">Zu Fuss</b><span data-en="5 minutes from Zürich main station.">5 Minuten vom Hauptbahnhof Zürich.</span></li>
-        <li><b>Tram</b><span data-en="Lines 11 and 14 to “Stampfenbachplatz”, then walk up the street – the salon with the large windows is on the left.">Linien 11 und 14 bis «Stampfenbachplatz», dann die Strasse hinauf – der Salon mit den grossen Fenstern liegt links.</span></li>
-        <li><b data-en="By car">Auto</b><span data-en="Free parking in our courtyard.">Gratis-Parkplätze in unserem Innenhof.</span></li>
+        <li><b>Tram</b><span data-en="Take tram 11 or 14 to Stampfenbachplatz, then walk up the street – the salon with the large windows is on your left.">Linien 11 und 14 bis «Stampfenbachplatz», dann die Strasse hinauf – der Salon mit den grossen Fenstern liegt links.</span></li>
+        <li><b data-en="By car">Auto</b><span data-en="Free parking in our courtyard.">Gratis-Parkplätze im Innenhof.</span></li>
       </ul>
     </div>
-    <div class="map"><img src="img/map.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" loading="lazy"><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Route in Google Maps →">Route in Google Maps →</a></div>
+    <div class="map"><img src="img/map.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" data-en-alt="Map: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – near Zürich main station and the Stampfenbachplatz tram stop" loading="lazy"><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Directions in Google Maps →">Route in Google Maps →</a></div>
   </div>
   </div>
 </section>
 </main>
 
 <button class="slip" type="button" id="slip" aria-controls="order" aria-expanded="false" hidden>
-  <span class="slip-t" data-en="Your order">Ihr Auftrag</span><span class="slip-n" id="slipN">0</span><span class="slip-p" id="slipP">CHF 0</span>
+  <span class="slip-t" data-en="Your card">Ihr Auftrag</span><span class="slip-n" id="slipN">0</span><span class="slip-p" id="slipP">CHF 0</span>
 </button>
 <div class="veil" id="veil" hidden></div>
-<aside class="order" id="order" aria-label="Auftragskarte" aria-hidden="true">
+<aside class="order" id="order" aria-label="Auftragskarte" data-en-aria="Treatment card" aria-hidden="true">
   <div class="order-card">
-    <button class="order-x" type="button" id="orderX" aria-label="Schliessen">×</button>
+    <button class="order-x" type="button" id="orderX" aria-label="Schliessen" data-en-aria="Close">×</button>
     <small class="order-k" data-en="Beauty Haute Couture · Zürich">Beauty Haute Couture · Zürich</small>
-    <h3 data-en="Order card, <em>made to measure</em>">Auftragskarte <em>nach Mass</em></h3>
+    <h3 data-en="Your <em>treatment card</em>">Ihre <em>Auftragskarte</em></h3>
     <ul class="order-list" id="orderList"></ul>
     <div class="order-sum"><span data-en="Total">Total</span><b id="orderTotal">CHF 0</b></div>
     <div class="order-time" id="orderTime"></div>
     <p class="order-note" id="orderNote"></p>
-    <p class="order-gift" data-en="New here? <b>20 % voucher</b> for new clients.">Neu bei uns? <b>20 % Gutschein</b> für Neukundinnen und Neukunden.</p>
-    <a class="btn btn-dark" id="orderMail" href="mailto:info@beautyhautecouture.ch" data-en="Send as appointment request">Als Terminanfrage senden</a>
+    <p class="order-gift" data-en="New here? <b>20% voucher</b> for new clients.">Neu bei uns? <b>20 % Gutschein</b> für Neukundinnen und Neukunden.</p>
+    <a class="btn btn-dark" id="orderMail" href="mailto:info@beautyhautecouture.ch" data-en="Send as a booking request">Als Terminanfrage senden</a>
     <a class="btn btn-ghost" href="tel:+41442027700" data-en="Or call 044 202 77 00">Oder anrufen · 044 202 77 00</a>
-    <a class="order-online" href="https://www.beautyhautecouture.ch/leistungen-und-preise" target="_blank" rel="noopener" data-en="Online booking →">Online-Buchung →</a>
-    <button class="order-clear" type="button" id="orderClear" data-en="Clear order card">Auftragskarte leeren</button>
+    <a class="order-online" id="orderOnline" href="https://www.beautyhautecouture.ch/online-booking-behandlungen" target="_blank" rel="noopener" data-en="Book online in the calendar →">Online im Kalender buchen →</a>
+    <button class="order-clear" type="button" id="orderClear" data-en="Clear treatment card">Auftragskarte leeren</button>
   </div>
 </aside>
 
 <footer>
   <div class="wrap">
     <a class="mark" href="#start"><b>BEAUTY</b><span>HAUTE COUTURE</span></a>
-    <nav aria-label="Rechtliches">
-      <a href="https://www.beautyhautecouture.ch/impressum" target="_blank" rel="noopener">Impressum</a>
+    <div class="f-info">
+      <a href="tel:+41442027700">044 202 77 00</a>
+      <span data-en="Tue–Fri 10 am – 8 pm · Sat 10 am – 6 pm">Di–Fr 10.00–20.00 · Sa 10.00–18.00 Uhr</span>
+      <a href="https://www.beautyhautecouture.ch/online-booking-behandlungen" target="_blank" rel="noopener" data-en="Book online">Online buchen</a>
+      <a href="https://www.instagram.com/beauty.haute.couture.gmbh/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <nav aria-label="Rechtliches" data-en-aria="Legal">
+      <a href="https://www.beautyhautecouture.ch/impressum" target="_blank" rel="noopener" data-en="Legal notice">Impressum</a>
       <a href="https://www.beautyhautecouture.ch/datenschutzerkl%C3%A4rung" target="_blank" rel="noopener" data-en="Privacy">Datenschutz</a>
       <a href="https://www.beautyhautecouture.ch/agb" target="_blank" rel="noopener" data-en="Terms">AGB</a>
     </nav>
@@ -788,23 +941,23 @@ const chf=(p)=>p?('CHF '+p):t({de:'auf Anfrage',en:'on request'});
 const P={
  gesicht:{n:{de:'Gesicht',en:'Face'},img:'gesicht',items:[
   [{de:'Klassische Gesichtsbehandlung',en:'Classic facial'},{de:'Ihr erster Schritt zu schöner Haut',en:'Your first step to beautiful skin'},60,160],
-  [{de:'Tiefenreinigung',en:'Deep cleansing'},{de:'Bei Mitessern und Unreinheiten, ab 18 Jahren',en:'For blackheads and blemishes, from 18'},60,160],
-  [{de:'Microneedling & Mesotherapie',en:'Microneedling & mesotherapy'},{de:'Bei Akne, schlaffer Haut, grossen Poren · Anti-Age',en:'For acne, slack skin, large pores · anti-age'},60,250],
+  [{de:'Tiefenreinigung',en:'Deep cleansing'},{de:'Bei Mitessern und Unreinheiten, ab 18 Jahren',en:'For blackheads and blemishes · ages 18+'},60,160],
+  [{de:'Microneedling & Mesotherapie',en:'Microneedling & mesotherapy'},{de:'Bei Akne, schlaffer Haut, grossen Poren · Anti-Age',en:'For acne, sagging skin and enlarged pores · anti-ageing'},60,250],
   [{de:'Mikrodermabrasion',en:'Microdermabrasion'},{de:'Bei Verhornung, Aknenarben und Pigmentflecken',en:'For rough skin, acne scars and pigment spots'},45,150],
   [{de:'Chemisches Peeling',en:'Chemical peel'},{de:'Erneuert die Haut: bei Akne, müder Haut, Fältchen',en:'Renews the skin: for acne, tired skin, fine lines'},30,250],
-  [{de:'Skulpturale Bukkal-Massage',en:'Sculptural buccal massage'},{de:'Tiefenwirksame Verjüngung über die Mundinnenseite',en:'Deep rejuvenation via the inside of the mouth'},60,180],
-  [{de:'Anti-Age-Gesichtsmassage',en:'Anti-age face massage'},{de:'Stimuliert das Gewebe in der Tiefe',en:'Stimulates the tissue in depth'},45,160],
+  [{de:'Bukkale Sculpting-Massage',en:'Sculpting buccal massage'},{de:'Tiefenwirksame Verjüngung über die Mundinnenseite',en:'A deeply rejuvenating massage worked from inside the mouth'},60,180],
+  [{de:'Anti-Age-Gesichtsmassage',en:'Anti-ageing facial massage'},{de:'Stimuliert das Gewebe in der Tiefe',en:'Works deep into the tissue'},45,160],
   [{de:'BBGlow',en:'BBGlow'},{de:'Foundation-Effekt, mildert Augenringe',en:'Foundation effect, softens dark circles'},45,220]]},
  augen:{n:{de:'Augen & Brauen',en:'Eyes & brows'},img:'augen',items:[
-  [{de:'Wimpernverlängerung Natural Look 1:1',en:'Lash extensions natural look 1:1'},'Xtreme Lashes (USA)',120,140],
-  [{de:'Wimpernverlängerung Volume',en:'Lash extensions volume'},'Xtreme Lashes (USA)',120,160],
-  [{de:'Wimpernverlängerung Glamour Look',en:'Lash extensions glamour look'},'Xtreme Lashes (USA)',150,180],
-  [{de:'Wimpernextensions entfernen',en:'Lash extension removal'},{de:'Mit Remover',en:'With remover'},30,30],
+  [{de:'Wimpernverlängerung Natural Look 1:1',en:'Lash extensions – natural look (1:1)'},'Xtreme Lashes (USA)',120,140],
+  [{de:'Wimpernverlängerung Volumen',en:'Volume lash extensions'},'Xtreme Lashes (USA)',120,160],
+  [{de:'Wimpernverlängerung Glamour Look',en:'Lash extensions – glamour look'},'Xtreme Lashes (USA)',150,180],
+  [{de:'Wimpernverlängerung entfernen',en:'Lash extension removal'},{de:'Mit Entferner',en:'Gentle removal with a professional remover'},30,30],
   [{de:'Augenbrauen färben & formen',en:'Brow tint & shape'},{de:'Refectocil Farbe und Gel',en:'Refectocil tint and gel'},30,25],
   [{de:'Augenbrauen zupfen & stylen',en:'Brow tweezing & styling'},{de:'Mit Pinzette und Gel',en:'With tweezers and gel'},30,25],
   [{de:'Augenbrauen färben, zupfen & formen',en:'Brow tint, tweeze & shape'},{de:'Refectocil und Gel',en:'Refectocil and gel'},45,45],
-  [{de:'Henna Brow & Styling',en:'Henna brow & styling'},'BrowXenna',60,80],
-  [{de:'Augenbrauen-Waxing',en:'Brow waxing'},'Lycon',15,0],
+  [{de:'Henna-Brauen & Styling',en:'Henna brows & styling'},'BrowXenna',60,80],
+  [{de:'Augenbrauen-Waxing',en:'Brow wax'},'Lycon',15,0,'w:0-5'],
   [{de:'Brow Lifting (Laminierung)',en:'Brow lift (lamination)'},'InLei Brow Bomber',60,95],
   [{de:'Wimpern färben',en:'Lash tint'},{de:'Refectocil oder Elan',en:'Refectocil or Elan'},15,25],
   [{de:'Augenbrauen & Wimpern färben',en:'Brow & lash tint'},{de:'Refectocil, mit Wax-Styling',en:'Refectocil, with wax styling'},30,45]]},
@@ -813,8 +966,8 @@ const P={
   [{de:'Klassische Maniküre',en:'Classic manicure'},{de:'Mit feinen Präzisionsinstrumenten',en:'With fine precision tools'},60,70],
   [{de:'Herren-Maniküre mit Keratin',en:"Men's manicure with keratin"},{de:'Pflege für Männerhände und Nägel',en:"Care for men's hands and nails"},45,65],
   [{de:'Japanische Maniküre',en:'Japanese manicure'},{de:'Natürliche Regeneration für strapazierte Nägel',en:'Natural repair for damaged nails'},45,80],
-  [{de:'Kombi-Maniküre ohne Lack',en:'Combination manicure, no polish'},{de:'Pflegende Maniküre',en:'Caring manicure'},60,65],
-  [{de:'Kombi-Maniküre mit Lack',en:'Combination manicure with polish'},{de:'Apparativ und klassisch',en:'Machine and hand finish'},90,75],
+  [{de:'Kombi-Maniküre ohne Lack',en:'Combination manicure, no polish'},{de:'Apparativ und klassisch, ohne Lack',en:'Nourishing manicure'},60,65],
+  [{de:'Kombi-Maniküre mit Lack',en:'Combination manicure with polish'},{de:'Apparativ und klassisch',en:'Machine and classic techniques combined'},90,75],
   [{de:'Kombi-Maniküre mit Gel-Lack',en:'Combination manicure with gel polish'},'OPI GelColor · Saremco',90,85],
   [{de:'Kombi-Pediküre ohne Lack',en:'Combination pedicure, no polish'},{de:'Kosmetische Pediküre',en:'Cosmetic pedicure'},90,100],
   [{de:'Chemische VIP-Pediküre',en:'Chemical VIP pedicure'},{de:'Bei starker Verhornung',en:'For very hard skin'},120,250],
@@ -825,23 +978,32 @@ const P={
   [{de:'EMS-Körperstraffung',en:'EMS body toning'},{de:'Strafft die Körpermuskulatur',en:'Tones the body muscles'},45,80],
   [{de:'Hollywood-Bräune in 1 Minute',en:'Hollywood tan in 1 minute'},{de:'Bräunungsdusche',en:'Spray tan'},15,45],
   [{de:'LPG Endermologie',en:'LPG Endermologie'},{de:'Gesicht und Körper',en:'Face and body'},0,0],
-  [{de:'ACCOR Hautstraffung ohne OP',en:'ACCOR skin tightening, no surgery'},'Cosmetic Corrector',0,0],
-  [{de:'Körpermassage',en:'Body massage'},{de:'Durch medizinischen Masseur',en:'By a medical masseur'},0,0],
+  [{de:'ACCOR Hautstraffung ohne OP',en:'ACCOR non-surgical skin tightening'},'Cosmetic Corrector',0,0],
+  [{de:'Körpermassage',en:'Body massage'},{de:'Durch einen medizinischen Masseur',en:'By a qualified medical massage therapist'},0,0],
   [{de:'Detox-Programm & Ernährungsberatung',en:'Detox programme & nutrition advice'},'',0,0],
   [{de:'Laser-Haarentfernung',en:'Laser hair removal'},'Primelase · Cocoon Medical',0,0],
   [{de:'Elektrolyse (Nadelepilation)',en:'Electrolysis (needle epilation)'},'Apilus xCell Pro',0,0]]}
 };
+/* Online-Buchung: Kalender des Salons je Behandlung (beautyhautecouture.ch/booking-calendar/…) */
+const BOOK={
+ gesicht:['klassische-gesichtsbehandlung','tiefenreinigung-der-gesichtshaut','microneedling-und-mesotherapie','mikrodermabrasion','chemisches-peeling-behandlung-zuerich','skulpturale-bukkal-gesichtsmassage','anti-age-gesichtsmassage-lifting-hautstraffung-zuerich','bbglow'],
+ augen:['wimpernverlängerung-natural-look','wimpernverlängerung-volume','wimpernverlängerung-glamour-look-zürich','wimpernextensions-entfernen','augenbrauen-färben-und-formen','augenbrauen-zupfen-und-stylen-zuerich-browstyling','augenbrauen-färben-zupfen-und-formen','henna-brow-und-styling','augenbrauen-waxing','brow-lifting-laminierung','wimpern-färben','augenbrauen-und-wimpern-färben'],
+ haende:['express-maniküre-zürich-nagelstudio','klassische-maniküre-zürich-nagelstudio','männer-maniküre-mit-keratin','japanische-maniküre-nagelstudio-zürich','kombi-maniküre-ohne-lack-zürich-nagelstudio-beauty','kombi-maniküre-mit-lack','kombi-maniküre-mit-gel-lack','apparative-pediküre-ohne-lack','chemische-vip-pediküre','nagellack-auftragen','opi-gel-color-auftragen','opi-gel-color-entfernen'],
+ koerper:['ems-körperstraffung','hollywood-bräune-in-1-minute']
+};
+const CAL='https://www.beautyhautecouture.ch/booking-calendar/', BK='https://www.beautyhautecouture.ch/online-booking-behandlungen';
+const calUrl=(slug)=>CAL+encodeURIComponent(slug);
 /* Waxing-Zonen: [de,en,preis,dauer,für] f=Damen m=Herren b=beide */
 const Z=[
- {g:{de:'Gesicht',en:'Face'},z:[['Oberlippe','Upper lip',25,15,'b'],['Kinn','Chin',38,15,'b'],['Wangen','Cheeks',50,60,'b'],['Nasenhaare','Nose',25,15,'b'],['Ganzes Gesicht','Full face',80,30,'b']]},
- {g:{de:'Oberkörper',en:'Upper body'},z:[['Achseln','Underarms',50,30,'b'],['Bauch','Stomach',45,15,'f'],['Bauch','Stomach',55,30,'m'],['Brust','Chest',45,15,'f'],['Brust','Chest',55,45,'m'],['Rücken','Back',70,30,'f'],['Rücken','Back',90,45,'m']]},
- {g:{de:'Arme & Hände',en:'Arms & hands'},z:[['Oberarme','Upper arms',60,30,'b'],['Unterarme','Forearms',50,30,'b'],['Arme komplett','Full arms',90,45,'b'],['Hände','Hands',40,15,'b']]},
- {g:{de:'Beine',en:'Legs'},z:[['Oberschenkel','Thighs',60,30,'b'],['Unterschenkel','Lower legs',60,30,'b'],['Beine komplett','Full legs',90,45,'b']]},
- {g:{de:'Bikini & Po',en:'Bikini & bottom'},z:[['Bikini klassisch','Classic bikini',80,30,'f'],['Brazilian Bikini','Brazilian',110,45,'f'],['Pobacken','Buttocks',55,30,'b'],['Pofalte','Buttock cleft',30,15,'b']]},
- {g:{de:'Alles in einem',en:'All in one'},z:[['Ganzkörper','Full body',360,90,'b']]}
+ {g:{de:'Gesicht',en:'Face'},z:[['Oberlippe','Upper lip',25,15,'b','oberlippe-waxing'],['Kinn','Chin',38,15,'b','kinn-waxing'],['Wangen','Cheeks',50,60,'b','wangen-waxing'],['Nasenhaare','Nose hair',25,15,'b','nasenhaare-waxing'],['Ganzes Gesicht','Full face',80,30,'b','ganzes-gesicht-waxing-zuerich-haarentfernung'],['Augenbrauen','Eyebrows',0,15,'b','augenbrauen-waxing']]},
+ {g:{de:'Oberkörper',en:'Upper body'},z:[['Achseln','Underarms',50,30,'b','achseln-waxing'],['Bauch','Stomach',45,15,'f','frauenbauch-waxing'],['Bauch','Stomach',55,30,'m','männerbauch-waxing'],['Brust','Chest',45,15,'f','frauenbrust-waxing'],['Brust','Chest',55,45,'m','männerbrust-waxing'],['Rücken','Back',70,30,'f','frauenrücken-waxing'],['Rücken','Back',90,45,'m','rückenhaarentfernung-männern-waxing']]},
+ {g:{de:'Arme & Hände',en:'Arms & hands'},z:[['Oberarme','Upper arms',60,30,'b','oberarme-waxing'],['Unterarme','Forearms',50,30,'b','unterarme-waxing'],['Arme komplett','Full arms',90,45,'b','arme-komplett-waxing'],['Hände','Hands',40,15,'b','hände-waxing']]},
+ {g:{de:'Beine',en:'Legs'},z:[['Oberschenkel','Thighs',60,30,'b','oberschenkel-waxing'],['Unterschenkel','Lower legs',60,30,'b','unterschenkel-waxing-haarentfernung-zuerich'],['Beine komplett','Full legs',90,45,'b','beine-komplett-waxing']]},
+ {g:{de:'Bikini & Po',en:'Bikini & bottom'},z:[['Bikini klassisch','Classic bikini',80,30,'f','bikini-klassisch-frauen-waxing'],['Brazilian Bikini','Brazilian',110,45,'f','brazilian-bikini-frauen-waxing'],['Pobacken','Buttocks',55,30,'b','pobacken-waxing'],['Pofalte','Between the buttocks',30,15,'b','pofalte-waxing']]},
+ {g:{de:'Alles in einem',en:'All in one'},z:[['Ganzkörper','Full body',360,90,'b','ganzes-körper-waxing']]}
 ];
 P.waxing={n:{de:'Waxing',en:'Waxing'},img:'waxing',items:[]};
-Z.forEach((g,gi)=>g.z.forEach((z,zi)=>{const s=z[4]==='f'?{de:' (Damen)',en:' (women)'}:z[4]==='m'?{de:' (Herren)',en:' (men)'}:{de:'',en:''};
+Z.forEach((g,gi)=>g.z.forEach((z,zi)=>{if(gi===0&&zi===5)return;const s=z[4]==='f'?{de:' (Damen)',en:' (women)'}:z[4]==='m'?{de:' (Herren)',en:' (men)'}:{de:'',en:''};
   P.waxing.items.push([{de:z[0]+s.de,en:z[1]+s.en},'Lycon',z[3],z[2],'w:'+gi+'-'+zi]);}));
 
 let tab='gesicht', who='f', amt=150;
@@ -851,15 +1013,15 @@ const keyOf=(c,i)=>P[c].items[i][4]||(c+':'+i);
 function info(k){
   if(k==='v') return {n:{de:'Geschenkgutschein',en:'Gift card'},sub:'',p:amt,d:0};
   if(k.startsWith('w:')){const z=zoneOf(k.slice(2));const s=z[4]==='f'?{de:' (Damen)',en:' (women)'}:z[4]==='m'?{de:' (Herren)',en:' (men)'}:{de:'',en:''};
-    return {n:{de:'Waxing '+z[0]+s.de,en:'Waxing '+z[1].toLowerCase()+s.en},sub:'Lycon',p:z[2],d:z[3]};}
-  const [c,i]=k.split(':');const it=P[c].items[+i];return {n:it[0],sub:it[1],p:it[3],d:it[2]};
+    return {n:{de:'Waxing '+z[0]+s.de,en:z[1]+' wax'+s.en},z:{de:z[0]+s.de,en:z[1]+s.en},sub:'Lycon',p:z[2],d:z[3],slug:z[5]};}
+  const [c,i]=k.split(':');const it=P[c].items[+i];return {n:it[0],sub:it[1],p:it[3],d:it[2],slug:(BOOK[c]||[])[+i]};
 }
 /* Ganze Zonen ersetzen ihre Teile (und umgekehrt) – nichts wird doppelt gezählt */
 const WHOLE={'w:0-4':['w:0-0','w:0-1','w:0-2'],'w:2-2':['w:2-0','w:2-1'],'w:3-2':['w:3-0','w:3-1']};
 function toggle(k){
   if(order.has(k)){order.delete(k);renderOrder(true);return;}
-  if(k==='w:5-0'){[...order.keys()].forEach(x=>{if(x.startsWith('w:'))order.delete(x);});}
-  else if(k.startsWith('w:')){order.delete('w:5-0');
+  if(k==='w:5-0'){[...order.keys()].forEach(x=>{if(x.startsWith('w:')&&x!=='w:0-5')order.delete(x);});}
+  else if(k.startsWith('w:')&&k!=='w:0-5'){order.delete('w:5-0');
     if(WHOLE[k]) WHOLE[k].forEach(x=>order.delete(x));
     Object.entries(WHOLE).forEach(([w,parts])=>{if(parts.includes(k))order.delete(w);});}
   order.set(k,true);renderOrder(true);
@@ -868,20 +1030,32 @@ function mailto(subj,body){return 'mailto:'+MAIL+'?subject='+encodeURIComponent(
 function renderTabs(){
   document.getElementById('tabs').innerHTML=Object.keys(P).map(k=>`<button type="button" role="tab" aria-selected="${k===tab}" data-t="${k}">${t(P[k].n)}</button>`).join('');
 }
+let showAll={};
+const narrow=()=>matchMedia('(max-width:600px)').matches;
 function renderMenu(){
   const c=P[tab]; const n=c.items.length;
   const head=`<div class="menu-head"><h3>${t(c.n)}</h3><span>${n} ${t({de:'Behandlungen',en:'treatments'})}</span></div>`;
+  const LIM=4, cut=narrow()&&!showAll[tab]&&n>LIM+1;
   const rows=c.items.map((it,i)=>{const d=t(dur(it[2]));const sub=t(it[1]);const k=keyOf(tab,i);const on=order.has(k);
-    return `<button type="button" class="row" data-add="${k}" aria-pressed="${on}"><b>${t(it[0])}</b>${sub?`<em>${sub}</em>`:'<em>&nbsp;</em>'}<span class="ask">${on?t({de:'Auf Ihrer Auftragskarte · entfernen',en:'On your order card · remove'}):t({de:'+ Auf die Auftragskarte',en:'+ Add to order card'})}</span><span class="pr">${chf(it[3])}${d?`<small>${d}</small>`:''}</span></button>`;}).join('');
-  const foot=tab==='waxing'?`<p class="menu-foot">${t({de:'Nach Körperzonen geordnet: der <a href="#haarfrei">Waxing-Rechner</a>.',en:'Sorted by body zone: the <a href="#haarfrei">waxing calculator</a>.'})}</p>`:
-    (tab==='koerper'?`<p class="menu-foot">${t({de:'Preise auf Anfrage – wir beraten Sie gern.',en:'Prices on request – we are happy to advise you.'})}</p>`:'');
-  document.getElementById('menu').innerHTML=head+`<div class="rows">${rows}</div>`+foot;
+    const slug=it[4]&&it[4].startsWith('w:')?zoneOf(it[4].slice(2))[5]:(BOOK[tab]||[])[i];
+    const nm=t(it[0]);
+    const book=slug?`<a class="row-book" href="${calUrl(slug)}" target="_blank" rel="noopener">${t({de:'Termin buchen',en:'Book'})} →</a>`:'';
+    return `<div class="row${cut&&i>=LIM?' more':''}" aria-pressed="${on}"><button type="button" class="row-add" data-add="${k}" aria-pressed="${on}" aria-label="${nm}: ${on?t({de:'von der Auftragskarte entfernen',en:'remove from treatment card'}):t({de:'auf die Auftragskarte',en:'add to treatment card'})}"></button><b>${nm}</b>${sub?`<em>${sub}</em>`:''}${book}<span class="pr">${chf(it[3])}${d?`<small>${d}</small>`:''}</span><span class="plus" aria-hidden="true">${on?'✓':'+'}</span></div>`;}).join('');
+  const more=cut?`<button type="button" class="show-all" data-showall>${t({de:'Alle '+n+' anzeigen',en:'Show all '+n})}</button>`:'';
+  const foot=tab==='waxing'?`<p class="menu-foot">${t({de:'Lieber nach Körperzonen wählen? Zum <a href="#haarfrei">Waxing-Rechner</a>.',en:'Prefer to choose by body zone? Try the <a href="#haarfrei">waxing calculator</a>.'})}</p>`:
+    (tab==='koerper'?`<p class="menu-foot">${t({de:'Preise auf Anfrage – wir beraten Sie gern.',en:'Prices on request – we’re happy to advise.'})}</p>`:'');
+  document.getElementById('menu').innerHTML=head+`<div class="rows${cut?' cut':''}">${rows}</div>`+more+foot;
 }
+let openG=0;
 function renderZones(){
-  document.getElementById('zones').innerHTML=Z.map((g,gi)=>{
+  document.getElementById('zones').innerHTML=Z.slice(0,5).map((g,gi)=>{
     const chips=g.z.map((z,zi)=>({z,id:gi+'-'+zi})).filter(o=>o.z[4]==='b'||o.z[4]===who)
-      .map(o=>`<button type="button" class="chip" data-add="w:${o.id}" aria-pressed="${order.has('w:'+o.id)}">${L==='en'?o.z[1]:o.z[0]} <span>${o.z[2]}</span></button>`).join('');
-    return `<div class="zgroup"><h4>${t(g.g)}</h4><div class="chips">${chips}</div></div>`;}).join('');
+      .map(o=>`<button type="button" class="chip" data-add="w:${o.id}" aria-pressed="${order.has('w:'+o.id)}">${L==='en'?o.z[1]:o.z[0]} <span>${o.z[2]||t({de:'auf Anfrage',en:'on request'})}</span></button>`).join('');
+    const nsel=g.z.filter((z,zi)=>order.has('w:'+gi+'-'+zi)).length;
+    return `<div class="zgroup${gi===openG?' open':''}"><h4><button type="button" class="zg-t" data-zg="${gi}" aria-expanded="${gi===openG}">${t(g.g)}${nsel?` <i>${nsel}</i>`:''}</button></h4><div class="chips">${chips}</div></div>`;}).join('');
+  const zf=document.querySelector('.z-full'); const zz=Z[5].z[0];
+  zf.innerHTML=`<b>${t({de:'Ganzkörper-Waxing',en:'Full-body wax'})}</b><span>${t({de:'alle Zonen in einem Termin',en:'every zone in one appointment'})}</span><strong>CHF ${zz[2]}</strong>`;
+  zf.setAttribute('aria-pressed',order.has('w:5-0'));
 }
 function zoneOf(id){const [g,z]=id.split('-').map(Number);return Z[g].z[z];}
 function renderOrder(bump){
@@ -890,17 +1064,19 @@ function renderOrder(bump){
     lines.push('– '+t(f.n)+(f.p?' (CHF '+f.p+')':' ('+t({de:'auf Anfrage',en:'on request'})+')'));
     return `<li><span>${t(f.n)}</span>${t(f.sub)?`<small>${t(f.sub)}</small>`:''}<span class="p">${f.p?'CHF '+f.p:t({de:'auf Anfrage',en:'on request'})}</span><button type="button" data-del="${k}" aria-label="${t({de:'Entfernen',en:'Remove'})}">×</button></li>`;});
   const n=order.size;
-  document.getElementById('orderList').innerHTML=n?lis.join(''):`<li class="empty">${t({de:'Noch leer – Behandlungen aus der Preisliste erscheinen hier.',en:'Still empty – treatments from the price list appear here.'})}</li>`;
+  document.getElementById('orderList').innerHTML=n?lis.join(''):`<li class="empty">${t({de:'Noch leer – Behandlungen aus der Preisliste erscheinen hier.',en:'Nothing here yet – treatments you pick from the price list will appear here.'})}</li>`;
   document.getElementById('orderTotal').textContent='CHF '+sum;
   const tm=t(dur(min));
   document.getElementById('orderTime').textContent=min?t({de:'Dauer ca. ',en:'Approx. '})+tm:'';
   const notes=[];
-  if(ask) notes.push(t({de:'Behandlungen «auf Anfrage» besprechen wir mit Ihnen persönlich.',en:'We will discuss “on request” treatments with you personally.'}));
+  if(ask) notes.push(t({de:'Behandlungen «auf Anfrage» besprechen wir mit Ihnen persönlich.',en:'We’ll discuss prices for treatments marked “on request” with you personally.'}));
   if(wax>360 && !order.has('w:5-0')) notes.push(t({de:'Tipp: Ganzkörper-Waxing kostet nur CHF 360.',en:'Tip: full-body waxing is only CHF 360.'}));
   document.getElementById('orderNote').textContent=notes.join(' ');
-  const body=t({de:'Guten Tag\n\nIch möchte gerne einen Termin für:\n',en:'Hello\n\nI would like an appointment for:\n'})+lines.join('\n')+'\n\nTotal: CHF '+sum+(min?' · '+tm:'')+t({de:'\n\nMein Wunschtermin:\n\nFreundliche Grüsse\n',en:'\n\nPreferred date:\n\nKind regards\n'});
+  const body=t({de:'Guten Tag\n\nIch möchte gerne einen Termin für:\n',en:'Hello,\n\nI would like to book an appointment for:\n'})+lines.join('\n')+'\n\nTotal: CHF '+sum+(min?' · '+tm:'')+t({de:'\n\nMein Wunschtermin:\n\nFreundliche Grüsse\n',en:'\n\nPreferred date and time:\n\nKind regards\n'});
   document.getElementById('orderMail').setAttribute('aria-disabled',n===0);
-  document.getElementById('orderMail').href=mailto(t({de:'Terminanfrage – Auftragskarte',en:'Appointment request – order card'}),body);
+  document.getElementById('orderMail').href=mailto(t({de:'Terminanfrage – Auftragskarte',en:'Booking request – treatment card'}),body);
+  const bookable=[...order.keys()].map(k=>k==='v'?null:info(k).slug).filter(Boolean);
+  document.getElementById('orderOnline').href=(order.size===1&&bookable.length===1)?calUrl(bookable[0]):BK;
   const slip=document.getElementById('slip');
   slip.hidden=n===0 && !document.getElementById('order').classList.contains('open');
   document.body.classList.toggle('has-slip',!slip.hidden);
@@ -909,13 +1085,15 @@ function renderOrder(bump){
   if(bump&&n){slip.classList.remove('bump');void slip.offsetWidth;slip.classList.add('bump');}
   document.querySelectorAll('[data-add]').forEach(b=>{const on=order.has(b.dataset.add);b.setAttribute('aria-pressed',on);});
   if(bump) renderMenu();
+  renderZones();
   renderWax();
 }
 function renderWax(){
   const ks=[...order.keys()].filter(k=>k.startsWith('w:'));let sum=0,min=0;
-  const lis=ks.map(k=>{const f=info(k);sum+=f.p;min+=f.d;return `<li><span>${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t(f.n).replace(/^Waxing /,''))}</span><b>CHF ${f.p}</b></li>`;});
-  document.getElementById('waxList').innerHTML=ks.length?lis.join(''):`<li class="empty">${t({de:'Gewählte Zonen erscheinen hier – mit Preis und Summe.',en:'Selected zones appear here – with price and total.'})}</li>`;
+  const lis=ks.map(k=>{const f=info(k);sum+=f.p;min+=f.d;return `<li><span>${t(f.z)}</span><b>${f.p?'CHF '+f.p:t({de:'auf Anfrage',en:'on request'})}</b></li>`;});
+  document.getElementById('waxList').innerHTML=ks.length?lis.join(''):`<li class="empty">${t({de:'Gewählte Zonen erscheinen hier – mit Preis und Summe.',en:'Selected zones appear here – with price and total.'})}<br><small>${t({de:'Beispiel: Beine komplett + Achseln = CHF 140',en:'Example: full legs + underarms = CHF 140'})}</small></li>`;
   document.getElementById('waxSum').textContent='CHF '+sum;
+  document.querySelector('.planner').classList.toggle('picked',ks.length>0);
   const full=order.has('w:5-0');
   document.getElementById('waxBar').style.width=Math.min(sum/360,1)*100+'%';
   document.getElementById('waxBar').parentNode.classList.toggle('full',full||sum>=360);
@@ -926,11 +1104,11 @@ function renderWax(){
   document.getElementById('waxDeals').innerHTML=full?'':Object.entries(WHOLE).map(([w,parts])=>{
     if(order.has(w))return '';const sel=parts.filter(x=>order.has(x));if(sel.length<2)return '';
     const ps=sel.reduce((a,x)=>a+info(x).p,0),wp=info(w).p;if(ps<=wp)return '';
-    const nm=t(info(w).n).replace(/^Waxing /,'');
-    return `<button type="button" class="wax-deal" data-add="${w}">${nm.charAt(0).toUpperCase()+nm.slice(1)}: <b>CHF ${wp}</b> ${t({de:'statt',en:'instead of'})} <s>CHF ${ps}</s> · ${t({de:'übernehmen',en:'switch'})}</button>`;}).join('');
+    const nm=t(info(w).z);
+    return `<button type="button" class="wax-deal" data-add="${w}">${nm}: <b>CHF ${wp}</b> ${t({de:'statt',en:'instead of'})} <s>CHF ${ps}</s> · ${t({de:'wechseln',en:'Switch to '+nm.toLowerCase()})}</button>`;}).join('');
 }
 const AM=[50,100,150,200,500,1000,2000,3000];
-const fmt=(v)=>v>=1000?(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'’')):String(v);
+const fmt=(v)=>v>=1000?(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':'’')):String(v);
 function renderAmounts(){
   document.getElementById('amounts').innerHTML=AM.map(v=>`<button type="button" data-a="${v}" aria-pressed="${v===amt}">${fmt(v)}</button>`).join('');
   document.getElementById('cardAmt').innerHTML='<small>CHF</small>'+fmt(amt);
@@ -956,6 +1134,9 @@ document.getElementById('voucherAdd').onclick=()=>{order.delete('v');order.set('
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-open]')){openOrder(true);return;}
   const tb=e.target.closest('[data-t]'); if(tb){tab=tb.dataset.t;renderTabs();renderMenu();return;}
+  const tl=e.target.closest('[data-tab]'); if(tl){tab=tl.dataset.tab;renderTabs();renderMenu();return;}
+  const sa=e.target.closest('[data-showall]'); if(sa){showAll[tab]=true;renderMenu();return;}
+  const zg=e.target.closest('[data-zg]'); if(zg){const g=+zg.dataset.zg;openG=openG===g?-1:g;renderZones();return;}
   const ad=e.target.closest('[data-add]'); if(ad){toggle(ad.dataset.add);return;}
   const dl=e.target.closest('[data-del]'); if(dl){order.delete(dl.dataset.del);renderOrder(true);return;}
   const wh=e.target.closest('[data-who]'); if(wh){who=wh.dataset.who; document.querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b===wh));renderZones();return;}
@@ -970,6 +1151,10 @@ function setLang(l){
   document.querySelectorAll('[data-en]').forEach(el=>{
     if(el.dataset.de===undefined) el.dataset.de=el.innerHTML;
     el.innerHTML= l==='en'?el.dataset.en:el.dataset.de;});
+  document.querySelectorAll('[data-en-alt]').forEach(el=>{if(el.dataset.deAlt===undefined)el.dataset.deAlt=el.alt;el.alt=l==='en'?el.dataset.enAlt:el.dataset.deAlt;});
+  document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.deAria===undefined)el.dataset.deAria=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.enAria:el.dataset.deAria);});
+  document.title=l==='en'?'Beauty Haute Couture · Beauty Salon Zürich':'Beauty Haute Couture · Kosmetikstudio Zürich';
+  const md=document.querySelector('meta[name=description]');if(md){if(!md.dataset.de)md.dataset.de=md.content;md.content=l==='en'?'Beauty salon in Zürich: facials, lashes and brows, manicure and pedicure, waxing, LPG Endermologie. More than 20 years of experience, free parking in our courtyard.':md.dataset.de;}
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   all();
   if(window.fitTitles) fitTitles();
@@ -996,7 +1181,7 @@ const want=(q==='en'||q==='de')?q:saved; if(want==='en') setLang('en');
 </script>
 <script>
 /* Titel: nur wenn sie nicht in eine Zeile passen, sauber vor dem kursiven Teil trennen */
-function fitTitles(){document.querySelectorAll('.h2').forEach(h=>{h.classList.remove('two');if(!h.querySelector('em'))return;
+function fitTitles(){document.querySelectorAll('.h2').forEach(h=>{h.classList.remove('two');const em=h.querySelector('em');if(!em||em.nextSibling&&em.nextSibling.textContent.trim())return;
   const lh=parseFloat(getComputedStyle(h).lineHeight)||40;if(h.getBoundingClientRect().height>lh*1.5)h.classList.add('two');});}
 addEventListener('resize',fitTitles);addEventListener('load',fitTitles);document.fonts&&document.fonts.ready.then(fitTitles);
 </script>
