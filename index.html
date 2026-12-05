@@ -438,6 +438,30 @@ body{font-variant-numeric:lining-nums}
 .wax-side .btn{width:100%}.wax-side .btn[hidden]{display:none}
 @media (max-width:900px){.planner{grid-template-columns:1fr;gap:36px}#zones{grid-template-columns:1fr}.wax-side{position:relative;top:0;padding:26px 22px 22px}}
 
+/* v6: Nachbarn enden auf gleicher Höhe (Regel Julia) */
+@media (min-width:901px){
+  .hero .wrap{align-items:stretch}
+  .hero .pic{display:flex}
+  .hero .pic img{height:100%;aspect-ratio:auto;max-height:none;min-height:360px}
+  .planner{align-items:stretch}
+  .planner{grid-template-areas:"z h" "z s";grid-template-rows:auto 1fr;row-gap:0}
+  .pl-zones{grid-area:z}
+  .pl-head{grid-area:h;background:var(--blush);padding:32px 30px 4px;box-shadow:inset 1px 0 0 var(--gold-l),inset -1px 0 0 var(--gold-l),inset 0 1px 0 var(--gold-l)}
+  .pl-head .sub{margin-bottom:0;font-size:15.5px}
+  .wax-side{grid-area:s;position:relative;top:0;outline:0;padding-top:22px;box-shadow:inset 1px 0 0 var(--gold-l),inset -1px 0 0 var(--gold-l),inset 0 -1px 0 var(--gold-l)}
+  .wax-list{flex:1}
+  .voucher{align-items:stretch}
+  .voucher>.rv{display:flex}
+  .card{aspect-ratio:auto;height:100%;width:100%;transform:none}
+  .card:hover{transform:translateY(-4px)}
+  .salon{align-items:stretch}
+  .salon figure{display:flex;flex-direction:column}
+  .salon .fr{flex:1;display:flex}
+  .salon figure img{height:100%;aspect-ratio:auto}
+}
+.howto{align-items:end}
+@media (max-width:900px){.planner{row-gap:24px}.pl-head .sub{margin-bottom:0}}
+
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -534,9 +558,11 @@ body{font-variant-numeric:lining-nums}
     </div>
 
     <div class="planner">
-      <div>
+      <div class="pl-head">
         <h3 data-en="Waxing planner">Waxing-Planer</h3>
         <p class="sub" data-en="Each zone goes straight onto the order card with one click; whole zones replace their parts.">Jede Zone kommt mit einem Klick direkt auf die Auftragskarte; ganze Zonen ersetzen ihre Teile.</p>
+      </div>
+      <div class="pl-zones">
         <div class="who" role="group" aria-label="Für"><button type="button" data-who="f" aria-pressed="true" data-en="Women">Damen</button><button type="button" data-who="m" aria-pressed="false" data-en="Men">Herren</button></div>
         <div id="zones"></div>
       </div>
