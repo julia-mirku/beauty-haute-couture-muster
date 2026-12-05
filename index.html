@@ -809,6 +809,51 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
   .contact>div:first-child>.addr{grid-column:1;margin-bottom:0}
   .contact>div:first-child>.route{grid-column:2;align-self:end;margin:0}}
 @media (max-width:900px){.contact .route{margin-top:14px;align-self:flex-start}.contact>div:first-child{display:flex;flex-direction:column;align-items:flex-start}.contact>div:first-child>.hours{align-self:stretch}}
+
+/* v19: Premium-Kopf wie Icon Nails — eine Szene (Higgsfield), Palette daraus: Lack-Schwarz, Pflaume, Silber, Porzellan */
+:root{--plum:#3A2433;--plum2:#5E2E49;--silk:#D9C6D1}
+.top{background:rgba(14,13,15,.86);color:#EDEDF0;box-shadow:none;border-bottom:1px solid rgba(195,196,200,.16)}
+.top .mark span{color:#F4F3F5}.top .mark b{color:var(--silver)}
+.top .nav a{color:#D6D6DB}.top .nav a:hover,.top .nav a:focus-visible{color:#fff;background:rgba(255,255,255,.07)}
+.top .lang{border-color:rgba(195,196,200,.35)}
+.top .lang button{color:#B8B8BE}.top .lang button:hover{color:#fff}
+.top .lang button[aria-pressed="true"],.top .lang button[aria-pressed="true"]:hover{background:#EDEDF0;color:var(--noir)}
+.top .ig{color:#EDEDF0;background:transparent;border:1px solid rgba(195,196,200,.35)}.top .ig:hover{background:rgba(255,255,255,.08);color:#fff}
+.top .btn-light{background:#EDEDF0;color:var(--noir)}.top .btn-light:hover{background:#fff}
+.top .burger{color:#EDEDF0}
+.hero{background:var(--noir);color:#F2F2F3}
+.hero::before{background:url(img/hero-scene.webp) 72% 50%/cover no-repeat;opacity:1;filter:none;transform:none}
+.hero::after{background:linear-gradient(90deg,#0E0D0F 0%,rgba(14,13,15,.93) 30%,rgba(14,13,15,.6) 47%,rgba(14,13,15,.12) 66%,rgba(14,13,15,0) 80%),linear-gradient(0deg,rgba(14,13,15,.88) 0,rgba(14,13,15,0) 26%),radial-gradient(50% 60% at 18% 40%,rgba(94,46,73,.22),transparent 70%)}
+.hero>.wrap{grid-template-columns:1.2fr .8fr;padding:76px 0 72px;align-items:center}
+.hero .label{background:none;outline:0;padding:0;color:var(--silver);font:500 11.5px/1.2 var(--sans);letter-spacing:.34em;gap:16px}
+.hero .label::before{content:"";width:44px;height:1px;background:var(--silver);flex:none;position:static;border:0;inset:auto}
+.hero .label::after{content:none}
+.hero h1{color:#F4F3F5}
+.hero h1 em{color:var(--silk)}
+.hero p.lead{color:#CFCED4}.hero p.lead b{color:#fff}
+.hero .btn-dark{background:#EDEDF0;color:var(--noir)}.hero .btn-dark:hover{background:#fff}
+.hero .btn-ghost{border-color:rgba(237,237,240,.55);color:#EDEDF0}.hero .btn-ghost:hover{background:rgba(237,237,240,.1);border-color:#EDEDF0;color:#fff}
+.hero .txt-link{color:var(--silk)}.hero .txt-link:hover{color:#fff}
+.hero .pic{max-width:430px}
+.hero .pic::before{border-color:rgba(195,196,200,.45)}
+.hero .pic img{box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.gift-tag{background:#F4F3F5;color:var(--noir);outline-color:rgba(14,14,15,.35)}
+.gift-tag small{color:#5B5C62}
+.facts{position:relative;border-top:1px solid rgba(195,196,200,.16)!important}
+.fact{border-left-color:rgba(195,196,200,.16)}
+.fact b{color:#F4F3F5}.fact span{color:#B9B8BF}
+.fact:hover{background:rgba(255,255,255,.04)}
+.hero p.lead{text-wrap:balance;max-width:36em}
+/* v19: Schimmer in den Blöcken aus der Szenen-Palette (Pflaume, Silber) – nur hell, Ränder bleiben Elfenbein */
+#haarfrei{background:radial-gradient(closest-side at 86% 22%,rgba(94,46,73,.08),transparent),radial-gradient(closest-side at 10% 72%,rgba(150,152,162,.2),transparent),linear-gradient(180deg,var(--ivory) 0,var(--cream) 240px)}
+#technik{background:radial-gradient(closest-side at 14% 30%,rgba(94,46,73,.07),transparent),radial-gradient(closest-side at 90% 70%,rgba(150,152,162,.2),transparent),linear-gradient(180deg,var(--cream) 0,var(--cream) calc(100% - 240px),var(--ivory) 100%)}
+#salon{background:radial-gradient(closest-side at 84% 34%,rgba(94,46,73,.08),transparent),radial-gradient(closest-side at 12% 76%,rgba(150,152,162,.2),transparent),linear-gradient(180deg,var(--ivory) 0,var(--cream) 200px,var(--cream) calc(100% - 200px),var(--ivory) 100%)}
+#preise,#gutschein,#kontakt{background:url(img/silk.png) 0 0/384px 384px repeat,radial-gradient(closest-side at 86% 38%,rgba(94,46,73,.1),transparent),radial-gradient(closest-side at 12% 66%,rgba(150,152,162,.26),transparent),var(--ivory)}
+@media (max-width:900px){
+  .hero::before{background-image:url(img/hero-scene-s.webp);background-position:60% 0;background-size:100% auto;background-color:var(--noir)}
+  .hero::after{background:linear-gradient(180deg,rgba(14,13,15,.55) 0%,rgba(14,13,15,.72) 30%,rgba(14,13,15,.9) 55%,#0E0D0F 75%)}
+  .hero>.wrap{grid-template-columns:1fr;padding:52px 0 64px}
+}
 </style>
 </head>
 <body>
