@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Beauty Haute Couture · Kosmetikstudio Zürich</title>
 <meta name="description" content="Kosmetikstudio in Zürich: Gesichtsbehandlungen, Wimpern und Brauen, Maniküre und Pediküre, Waxing, LPG Endermologie. Über 20 Jahre Erfahrung, Gratis-Parkplatz im Innenhof.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -510,6 +511,39 @@ footer{border-top:0!important}
 .map-open:hover{background:var(--orchid-d);transform:translateY(-2px)}
 @media (max-width:600px){.map{min-height:440px}.map-open{left:10px;bottom:10px;font-size:13px;padding:8px 12px}}
 
+/* v10: echte Karte im Stil der Seite */
+#lmap{position:absolute;inset:0;background:#F3EDE6}
+#lmap .leaflet-tile-pane{filter:sepia(.35) saturate(.7) hue-rotate(-14deg) brightness(1.04) contrast(.95)}
+.leaflet-container{font-family:var(--sans)}
+.bhc-pin .pin{position:absolute;left:-15px;top:-42px;width:30px;height:30px;background:var(--orchid);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(94,46,73,.45)}
+.bhc-pin .pin::after{content:"";position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:#FBF3F4}
+.bhc-pin .pin-card{position:absolute;left:22px;top:-62px;white-space:nowrap;background:#FBF3F4;border:1px dashed var(--gold);padding:8px 12px;box-shadow:0 8px 20px -10px rgba(94,46,73,.45)}
+.bhc-pin .pin-card b{display:block;font:500 17px/1.2 var(--serif);color:var(--orchid-d)}
+.bhc-pin .pin-card small{font-size:12.5px;color:var(--muted)}
+.bhc-tip{background:#FBF3F4;border:0;box-shadow:0 4px 12px -6px rgba(94,46,73,.5);color:var(--orchid-d);font-weight:600;font-size:12.5px;padding:3px 8px}
+.bhc-tip::before{display:none}
+.leaflet-control-zoom a{color:var(--orchid)!important}
+.map-open{z-index:500}
+
+/* v10: kurze Titel nie umbrechen */
+.voucher .h2{font-size:clamp(30px,3.2vw,46px)}
+.sec-head{margin-bottom:28px}.sec-head .h2{margin:0}
+p,.intro,.lead,.sub{text-wrap:pretty}
+.pl-head h3{font-size:clamp(26px,2.6vw,38px);white-space:nowrap}
+@media (max-width:1180px){.rows{grid-template-columns:1fr}.reasons{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .h2{font-size:31px;line-height:1.12}.h2.two em{display:block}
+  .row em{font-size:13.5px;text-wrap:pretty}
+  .facts .wrap{grid-template-columns:1fr;padding:6px 0}
+  .fact,.fact:first-child,.fact:nth-child(even){display:flex;align-items:baseline;gap:12px;padding:7px 0;border:0}
+  .fact b{font-size:22px;white-space:nowrap}.fact span{white-space:nowrap}
+  .row{grid-template-columns:1fr}
+  .row .pr{grid-row:auto;grid-column:1;text-align:left;display:flex;gap:10px;align-items:baseline;margin-top:4px}
+  .row .pr small{display:inline}
+  .card .n{font-size:19px;white-space:nowrap}
+}
+.h2,.hero h1,h3{text-wrap:balance}
+
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -672,14 +706,14 @@ footer{border-top:0!important}
 </section>
 
 <section class="sec sec-paper" id="salon">
-  <div class="wrap salon">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow"><span class="label" data-en="Our salon">Unser Salon</span></p><h2 class="h2 rv" data-en="Black, silver, <em>white orchids</em>">Schwarz, Silber, <em>weisse Orchideen</em></h2></div>
+  <div class="salon">
     <figure class="rv">
       <div class="fr"><img src="img/hero.jpg" alt="Augenbrauen-Styling" width="1500" height="1000" loading="lazy"></div>
       <figcaption data-en="Precision down to the last detail.">Präzision bis ins Detail.</figcaption>
     </figure>
     <div>
-      <p class="eyebrow"><span class="label" data-en="Our salon">Unser Salon</span></p>
-      <h2 class="h2 rv" data-en="Black, silver, <em>white orchids</em>">Schwarz, Silber, <em>weisse Orchideen</em></h2>
       <p class="intro rv" style="margin-bottom:0" data-en="A stylish interior, spotless cleanliness and a cosy, homely atmosphere – with individual care for every client. And above all: love for people and for our work.">Stilvolles Interieur, Sauberkeit und eine gemütliche, heimelige Atmosphäre – mit individueller Betreuung für jede Kundin und jeden Kunden. Und das Wichtigste: Liebe zu Menschen und zur Arbeit.</p>
       <div class="reasons">
         <div class="reason"><b data-en="20+ years">20+ Jahre</b><span data-en="experience in the beauty industry">Erfahrung in der Beauty-Branche</span></div>
@@ -691,13 +725,14 @@ footer{border-top:0!important}
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <section class="sec sec-cream" id="kontakt">
-  <div class="wrap contact">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow"><span class="label" data-en="Contact">Kontakt</span></p><h2 class="h2" data-en="We look forward <em>to seeing you</em>">Wir freuen uns <em>auf Sie</em></h2></div>
+  <div class="contact">
     <div>
-      <p class="eyebrow"><span class="label" data-en="Contact">Kontakt</span></p>
-      <h2 class="h2" data-en="We look forward <em>to seeing you</em>">Wir freuen uns <em>auf Sie</em></h2>
       <a class="big-tel" href="tel:+41442027700">044 202 77 00</a>
       <a class="mail" href="mailto:info@beautyhautecouture.ch">info@beautyhautecouture.ch</a>
       <div class="hours" id="hours">
@@ -712,7 +747,8 @@ footer{border-top:0!important}
         <li><b data-en="By car">Auto</b><span data-en="Free parking in our courtyard.">Gratis-Parkplätze in unserem Innenhof.</span></li>
       </ul>
     </div>
-    <div class="map"><img src="img/map.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" loading="lazy"><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Route in Google Maps →">Route in Google Maps →</a></div>
+    <div class="map"><div id="lmap" role="region" aria-label="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich"></div><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Route in Google Maps →">Route in Google Maps →</a></div>
+  </div>
   </div>
 </section>
 </main>
@@ -764,7 +800,7 @@ const P={
  gesicht:{n:{de:'Gesicht',en:'Face'},img:'gesicht',items:[
   [{de:'Klassische Gesichtsbehandlung',en:'Classic facial'},{de:'Ihr erster Schritt zu schöner Haut',en:'Your first step to beautiful skin'},60,160],
   [{de:'Tiefenreinigung',en:'Deep cleansing'},{de:'Bei Mitessern und Unreinheiten, ab 18 Jahren',en:'For blackheads and blemishes, from 18'},60,160],
-  [{de:'Microneedling & Mesotherapie',en:'Microneedling & mesotherapy'},{de:'Bei Akne, schlaffer Haut, grossen Poren · Anti-Age',en:'For acne, slack skin, large pores · anti-age'},60,250],
+  [{de:'Microneedling & Mesotherapie',en:'Microneedling & mesotherapy'},{de:'Bei Akne, schlaffer Haut, grossen Poren · Anti-Age',en:'For acne, slack skin, large pores · anti-age'},60,250],
   [{de:'Mikrodermabrasion',en:'Microdermabrasion'},{de:'Bei Verhornung, Aknenarben und Pigmentflecken',en:'For rough skin, acne scars and pigment spots'},45,150],
   [{de:'Chemisches Peeling',en:'Chemical peel'},{de:'Erneuert die Haut: bei Akne, müder Haut, Fältchen',en:'Renews the skin: for acne, tired skin, fine lines'},30,250],
   [{de:'Skulpturale Bukkal-Massage',en:'Sculptural buccal massage'},{de:'Tiefenwirksame Verjüngung über die Mundinnenseite',en:'Deep rejuvenation via the inside of the mouth'},60,180],
@@ -947,6 +983,7 @@ function setLang(l){
     el.innerHTML= l==='en'?el.dataset.en:el.dataset.de;});
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   all();
+  if(window.fitTitles) fitTitles();
   try{localStorage.setItem('bhc-lang',l);}catch(e){}
 }
 
@@ -966,6 +1003,24 @@ all();
 let saved=null; try{saved=localStorage.getItem('bhc-lang');}catch(e){}
 const q=new URLSearchParams(location.search).get('lang');
 const want=(q==='en'||q==='de')?q:saved; if(want==='en') setLang('en');
+})();
+</script>
+<script>
+/* Titel: nur wenn sie nicht in eine Zeile passen, sauber vor dem kursiven Teil trennen */
+function fitTitles(){document.querySelectorAll('.h2').forEach(h=>{h.classList.remove('two');if(!h.querySelector('em'))return;
+  const lh=parseFloat(getComputedStyle(h).lineHeight)||40;if(h.getBoundingClientRect().height>lh*1.5)h.classList.add('two');});}
+addEventListener('resize',fitTitles);addEventListener('load',fitTitles);document.fonts&&document.fonts.ready.then(fitTitles);
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  if(!window.L) return;
+  var touch=matchMedia('(hover:none)').matches;
+  var m=L.map('lmap',{center:[47.3816,8.5412],zoom:16,scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:true,attributionControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+  var pin=L.divIcon({className:'bhc-pin',html:'<span class="pin"></span><span class="pin-card"><b>Beauty Haute Couture</b><small>Stampfenbachstrasse 103</small></span>',iconSize:[0,0]});
+  L.marker([47.38284,8.54116],{icon:pin,keyboard:false}).addTo(m);
+  L.circleMarker([47.38018,8.54268],{radius:6,color:'#7A3D5F',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(m).bindTooltip('Tram Stampfenbachplatz',{permanent:true,direction:'left',className:'bhc-tip',offset:[-8,0]});
 })();
 </script>
 </body>
