@@ -462,6 +462,26 @@ body{font-variant-numeric:lining-nums}
 .howto{align-items:end}
 @media (max-width:900px){.planner{row-gap:24px}.pl-head .sub{margin-bottom:0}}
 
+/* v7: keine Trennlinien zwischen Blöcken, kein hartes Schwarz */
+.facts,.facts .wrap{border-top:0!important;border-bottom:0!important}
+footer{border-top:0!important}
+.also{border-top:0!important;padding-top:6px}
+.top{background:rgba(246,242,235,.94);color:var(--ink);border-bottom:0;box-shadow:0 10px 24px -18px rgba(94,46,73,.35)}
+.mark b{color:var(--gold)}
+.nav a{color:#3d3936}
+.nav a:hover,.nav a:focus-visible{color:var(--orchid);background:var(--blush)}
+.top .lang{border-color:rgba(122,61,95,.35)}
+.lang button{color:#6b6560}
+.lang button:hover{color:var(--orchid)}
+.lang button[aria-pressed="true"],.lang button[aria-pressed="true"]:hover{background:var(--orchid);color:#FBF3F4}
+.top .btn-light{background:var(--orchid);color:#FBF3F4}.top .btn-light:hover{background:var(--orchid-d)}
+.burger{color:var(--ink)}
+.sheet{background:var(--ivory);color:var(--ink)}
+.sheet a:hover{color:var(--orchid)}
+.sheet .x{color:var(--ink)}
+.sheet .lang{border-color:rgba(122,61,95,.35)}
+.veil{background:rgba(60,30,45,.32)}
+
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
