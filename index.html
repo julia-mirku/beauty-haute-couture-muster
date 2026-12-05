@@ -482,6 +482,22 @@ footer{border-top:0!important}
 .sheet .lang{border-color:rgba(122,61,95,.35)}
 .veil{background:rgba(60,30,45,.32)}
 
+/* v8: Waxing-Rechner – Gruppen in Pastellrahmen, Komplett-Zonen automatisch */
+.zgroup{background:#F7ECEE;border:1px solid #EAD3D8;border-radius:10px;padding:14px 14px 16px}
+.zgroup:nth-child(2){background:#EEF2E6;border-color:#D9E3CB}
+.zgroup:nth-child(3){background:#F5EEE2;border-color:#E6D8C1}
+.zgroup:nth-child(4){background:#EFEAF4;border-color:#DCD2E7}
+.zgroup:nth-child(5){background:#F8EDE4;border-color:#EBD6C6}
+.zgroup:nth-child(6){background:#E9F1EF;border-color:#CFE1DC}
+#zones{gap:14px}
+.zgroup .chip{background:#fff}
+.zgroup .chip[aria-pressed="true"]{background:var(--orchid)}
+.wax-deals:empty{display:none}
+.wax-deals{display:flex;flex-direction:column;gap:8px}
+.wax-deal{text-align:left;background:#fff;border:1px dashed var(--gold);padding:10px 12px;cursor:pointer;font:inherit;font-size:14.5px;color:var(--ink);transition:border-color .2s,background .2s}
+.wax-deal:hover{border-style:solid;border-color:var(--orchid)}
+.wax-deal b{color:var(--orchid)}.wax-deal s{color:var(--muted)}
+
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -579,8 +595,8 @@ footer{border-top:0!important}
 
     <div class="planner">
       <div class="pl-head">
-        <h3 data-en="Waxing planner">Waxing-Planer</h3>
-        <p class="sub" data-en="Each zone goes straight onto the order card with one click; whole zones replace their parts.">Jede Zone kommt mit einem Klick direkt auf die Auftragskarte; ganze Zonen ersetzen ihre Teile.</p>
+        <h3 data-en="Waxing calculator">Waxing-Rechner</h3>
+        <p class="sub" data-en="Click every zone you want – the calculator adds it all up and automatically suggests the cheaper complete zone.">Klicken Sie alle Zonen an, die Sie möchten – der Rechner zählt alles zusammen und schlägt die günstigere Komplett-Zone automatisch vor.</p>
       </div>
       <div class="pl-zones">
         <div class="who" role="group" aria-label="Für"><button type="button" data-who="f" aria-pressed="true" data-en="Women">Damen</button><button type="button" data-who="m" aria-pressed="false" data-en="Men">Herren</button></div>
@@ -592,6 +608,7 @@ footer{border-top:0!important}
         <div class="wax-total"><span data-en="Waxing total">Waxing gesamt</span><b id="waxSum">CHF 0</b></div>
         <div class="wax-bar"><i id="waxBar"></i></div>
         <p class="wax-hint" id="waxHint"></p>
+        <div class="wax-deals" id="waxDeals"></div>
         <button type="button" class="btn btn-ghost wax-swap" id="waxSwap" data-add="w:5-0" hidden data-en="Switch to full body · CHF 360">Zu Ganzkörper wechseln · CHF 360</button>
         <button type="button" class="btn btn-dark" data-open data-en="Open order card">Auftragskarte öffnen</button>
       </aside>
@@ -819,7 +836,7 @@ function renderMenu(){
   const head=`<div class="menu-head"><h3>${t(c.n)}</h3><span>${n} ${t({de:'Behandlungen',en:'treatments'})}</span></div>`;
   const rows=c.items.map((it,i)=>{const d=t(dur(it[2]));const sub=t(it[1]);const k=keyOf(tab,i);const on=order.has(k);
     return `<button type="button" class="row" data-add="${k}" aria-pressed="${on}"><b>${t(it[0])}</b>${sub?`<em>${sub}</em>`:'<em>&nbsp;</em>'}<span class="ask">${on?t({de:'Auf Ihrer Auftragskarte · entfernen',en:'On your order card · remove'}):t({de:'+ Auf die Auftragskarte',en:'+ Add to order card'})}</span><span class="pr">${chf(it[3])}${d?`<small>${d}</small>`:''}</span></button>`;}).join('');
-  const foot=tab==='waxing'?`<p class="menu-foot">${t({de:'Nach Körperzonen geordnet: der <a href="#haarfrei">Waxing-Planer</a>.',en:'Sorted by body zone: the <a href="#haarfrei">waxing planner</a>.'})}</p>`:
+  const foot=tab==='waxing'?`<p class="menu-foot">${t({de:'Nach Körperzonen geordnet: der <a href="#haarfrei">Waxing-Rechner</a>.',en:'Sorted by body zone: the <a href="#haarfrei">waxing calculator</a>.'})}</p>`:
     (tab==='koerper'?`<p class="menu-foot">${t({de:'Preise auf Anfrage – wir beraten Sie gern.',en:'Prices on request – we are happy to advise you.'})}</p>`:'');
   document.getElementById('menu').innerHTML=head+`<div class="rows">${rows}</div>`+foot;
 }
@@ -869,6 +886,11 @@ function renderWax(){
     :sum>=360?t({de:'Ihre Zonen kosten zusammen mehr als Ganzkörper-Waxing (CHF 360).',en:'Your zones together cost more than full-body waxing (CHF 360).'})
     :t({de:'Ganzkörper-Waxing kostet CHF 360 – der Balken zeigt, wie nah Ihre Auswahl daran ist.',en:'Full-body waxing costs CHF 360 – the bar shows how close your selection is.'});
   document.getElementById('waxSwap').hidden=full||sum<360;
+  document.getElementById('waxDeals').innerHTML=full?'':Object.entries(WHOLE).map(([w,parts])=>{
+    if(order.has(w))return '';const sel=parts.filter(x=>order.has(x));if(sel.length<2)return '';
+    const ps=sel.reduce((a,x)=>a+info(x).p,0),wp=info(w).p;if(ps<=wp)return '';
+    const nm=t(info(w).n).replace(/^Waxing /,'');
+    return `<button type="button" class="wax-deal" data-add="${w}">${nm.charAt(0).toUpperCase()+nm.slice(1)}: <b>CHF ${wp}</b> ${t({de:'statt',en:'instead of'})} <s>CHF ${ps}</s> · ${t({de:'übernehmen',en:'switch'})}</button>`;}).join('');
 }
 const AM=[50,100,150,200,500,1000,2000,3000];
 const fmt=(v)=>v>=1000?(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'’')):String(v);
