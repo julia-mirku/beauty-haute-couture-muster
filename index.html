@@ -758,6 +758,58 @@ footer nav{gap:8px 22px}
 #salon{background:linear-gradient(180deg,var(--ivory) 0,var(--cream) 200px,var(--cream) calc(100% - 200px),var(--ivory) 100%)}
 @media (min-width:601px){.map:hover img{transform:scale(1.015)}}
 @media (prefers-reduced-motion:reduce){.hero .pic,.hero .pic img,.zgroup,#salon figure img,.map img{transition:none}}
+
+/* v17: Charakter – Barock-Damast wie die silbernen Sessel im Salon, Salonfoto ganz transparent unter dem ersten Bildschirm */
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/salon.jpg) center 40%/cover no-repeat;opacity:.10;filter:blur(3px) grayscale(.35);transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(246,246,244,.55) 0%,rgba(246,246,244,.35) 55%,var(--ivory) 100%),radial-gradient(60% 70% at 85% 30%,rgba(122,61,95,.07),transparent 70%)}
+#haarfrei,#technik,#salon{position:relative;isolation:isolate}
+#haarfrei::before,#technik::before,#salon::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/damask.svg) center top/210px 280px;opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 220px,#000 calc(100% - 220px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 220px,#000 calc(100% - 220px),transparent 100%)}
+#preise,#gutschein,#kontakt{background:radial-gradient(closest-side at 86% 38%,rgba(122,61,95,.075),transparent),radial-gradient(closest-side at 12% 66%,rgba(169,171,177,.2),transparent),var(--ivory)}
+@media (max-width:600px){#haarfrei::before,#technik::before,#salon::before{background-size:168px 224px}}
+
+/* v17: Kontakt kompakt – Zeiten links, Karte rechts gleich hoch, Anfahrt als Reihe darunter */
+.contact{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"info map" "way way";gap:28px 48px;align-items:stretch}
+.contact>div:first-child{grid-area:info}
+.contact .map{grid-area:map;min-height:0;height:100%}
+.contact .way{grid-area:way;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contact .way li{grid-template-columns:1fr;gap:4px;border:1px solid var(--line);background:rgba(251,251,250,.75);padding:16px 18px;border-radius:4px;align-content:start}
+.contact .way li:hover,.contact .way li:active{padding-left:18px;padding-right:18px;background:#F3EEF1;border-color:#D9C7D1}
+@media (max-width:900px){.contact{grid-template-columns:1fr;grid-template-areas:"info" "map" "way";gap:28px}.contact .map{height:auto;min-height:340px}.contact .way{grid-template-columns:1fr}}
+@media (min-width:601px) and (max-width:900px){.contact .map{min-height:420px}}
+
+/* v17: ohne Nummern; schmaler Footer */
+.steps li{justify-content:center;min-height:52px}
+.steps li:not(:last-child) span::after{content:"\00a0\2192";color:var(--orchid);font-family:var(--sans);font-weight:400}
+footer{padding:18px 0 16px!important;font-size:13.5px}
+footer .wrap{align-items:center;gap:8px 28px}
+footer .mark b{font-size:9px;margin-bottom:3px}footer .mark span{font-size:17px}
+footer .f-info{gap:4px 18px}
+footer nav{gap:16px}
+footer>.wrap>span{font-size:12.5px;color:var(--muted)}
+footer a{min-height:32px;display:inline-flex;align-items:center}
+@media (max-width:900px){footer .wrap{flex-direction:column;align-items:center;gap:2px;text-align:center}footer a{min-height:44px}
+  footer .f-info{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:0 18px}
+  footer .f-info>span{grid-column:1/-1;grid-row:2;font-size:13px;margin-top:-6px}
+  footer .f-info>a:first-child{grid-column:1;grid-row:1}
+  footer nav{justify-content:center;gap:0 16px}
+  footer>.wrap>span{font-size:12px}}
+
+/* v17: neue Karte (Designer-Variante) – ganz sichtbar, ohne Zoom, Seitenverhältnis für Telefon */
+.contact .map img{object-position:50% 50%!important;transform:none!important}
+.map:hover img{transform:none!important}
+@media (max-width:900px){.contact .map{min-height:0;height:auto;aspect-ratio:3/2}}
+@media (max-width:600px){.contact .map{aspect-ratio:1/1}.contact .map img{object-position:70% 50%!important}}
+@media (min-width:901px){.contact .map img{object-position:62% 50%!important}}
+
+@media (min-width:901px){.contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .contact>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:20px}
+  .contact>div:first-child>*{grid-column:1/-1}
+  .contact>div:first-child>.big-tel,.contact>div:first-child>.mail{justify-self:start}
+  .contact>div:first-child>.addr{grid-column:1;margin-bottom:0}
+  .contact>div:first-child>.route{grid-column:2;align-self:end;margin:0}}
+@media (max-width:900px){.contact .route{margin-top:14px;align-self:flex-start}.contact>div:first-child{display:flex;flex-direction:column;align-items:flex-start}.contact>div:first-child>.hours{align-self:stretch}}
 </style>
 </head>
 <body>
@@ -832,7 +884,7 @@ footer nav{gap:8px 22px}
     <h2 class="h2 rv" data-en="Put together <em>your treatment</em>">Stellen Sie <em>Ihre Behandlung</em> zusammen</h2>
     <div class="howto rv">
       <p class="intro" data-en="Like in a couture atelier: one click puts each treatment on your <b>treatment card</b>.<br>Price and time add up automatically – and the finished card reaches us as a booking request.">Wie im Couture-Atelier: Mit einem Klick kommt jede Behandlung auf Ihre <b>Auftragskarte</b>.<br>Preis und Dauer werden automatisch zusammengezählt – die fertige Karte senden Sie uns einfach als Terminanfrage.</p>
-      <ol class="steps"><li><b>01</b><span data-en="Choose">Auswählen</span></li><li><b>02</b><span data-en="Check">Prüfen</span></li><li><b>03</b><span data-en="Send request">Anfrage senden</span></li></ol>
+      <ol class="steps"><li><span data-en="Choose">Auswählen</span></li><li><span data-en="Check">Prüfen</span></li><li><span data-en="Send request">Anfrage senden</span></li></ol>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="menu" id="menu"></div>
@@ -845,9 +897,9 @@ footer nav{gap:8px 22px}
     <h2 class="h2 rv" data-en="Smooth skin, <em>three ways</em>">Drei Wege zu <em>glatter Haut</em></h2>
     <p class="intro rv" data-en="Premium hair removal, three ways: laser, electrolysis or wax – for women, men and teenagers.">Unser Premium-Haarfrei-Konzept: Laser, Elektrolyse oder Wachs – für Damen, Herren und Jugendliche.</p>
     <div class="methods">
-      <div class="method rv"><small data-en="Method 1">Methode 1</small><h3 data-en="Laser">Laser</h3><p class="brand">Primelase · Cocoon Medical</p><p data-en="Permanent hair removal with a premium laser.<br>Price on request.">Dauerhafte Haarentfernung mit Premium-Laser.<br>Preis auf Anfrage.</p><a class="m-ask" href="mailto:info@beautyhautecouture.ch?subject=Beratung%20Laser-Haarentfernung" data-en="Ask for a consultation →">Beratung anfragen →</a></div>
-      <div class="method rv"><small data-en="Method 2">Methode 2</small><h3 data-en="Electrolysis">Elektrolyse</h3><p class="brand">Apilus xCell Pro</p><p data-en="Permanent hair removal, hair by hair – needle epilation with Apilus xCell Pro.<br>Price on request.">Dauerhafte Haarentfernung Haar für Haar – Nadelepilation mit Apilus xCell Pro.<br>Preis auf Anfrage.</p><a class="m-ask" href="mailto:info@beautyhautecouture.ch?subject=Beratung%20Elektrolyse" data-en="Ask for a consultation →">Beratung anfragen →</a></div>
-      <div class="method rv"><small data-en="Method 3">Methode 3</small><h3 data-en="Waxing">Waxing</h3><p class="brand" data-en="Lycon · Australia · No. 1 worldwide">Lycon · Australien · Nr. 1 weltweit</p><p data-en="Elastic wax made from natural beeswax with aromatic oils – grips hair from just 1 mm, gentle even on sensitive areas.">Elastisches Wachs aus natürlichem Bienenwachs mit aromatischen Ölen – schon ab 1 mm Haarlänge, sanft auch an empfindlichen Stellen.</p></div>
+      <div class="method rv"><h3 data-en="Laser">Laser</h3><p class="brand">Primelase · Cocoon Medical</p><p data-en="Permanent hair removal with a premium laser.<br>Price on request.">Dauerhafte Haarentfernung mit Premium-Laser.<br>Preis auf Anfrage.</p><a class="m-ask" href="mailto:info@beautyhautecouture.ch?subject=Beratung%20Laser-Haarentfernung" data-en="Ask for a consultation →">Beratung anfragen →</a></div>
+      <div class="method rv"><h3 data-en="Electrolysis">Elektrolyse</h3><p class="brand">Apilus xCell Pro</p><p data-en="Permanent hair removal, hair by hair – needle epilation with Apilus xCell Pro.<br>Price on request.">Dauerhafte Haarentfernung Haar für Haar – Nadelepilation mit Apilus xCell Pro.<br>Preis auf Anfrage.</p><a class="m-ask" href="mailto:info@beautyhautecouture.ch?subject=Beratung%20Elektrolyse" data-en="Ask for a consultation →">Beratung anfragen →</a></div>
+      <div class="method rv"><h3 data-en="Waxing">Waxing</h3><p class="brand" data-en="Lycon · Australia · No. 1 worldwide">Lycon · Australien · Nr. 1 weltweit</p><p data-en="Elastic wax made from natural beeswax with aromatic oils – grips hair from just 1 mm, gentle even on sensitive areas.">Elastisches Wachs aus natürlichem Bienenwachs mit aromatischen Ölen – schon ab 1 mm Haarlänge, sanft auch an empfindlichen Stellen.</p></div>
     </div>
 
     <div class="planner">
@@ -880,9 +932,9 @@ footer nav{gap:8px 22px}
     <h2 class="h2 rv" data-en="Visible results, <em>no surgery</em>">Sichtbar straffer, <em>ohne OP</em></h2>
     <p class="intro rv" data-en="Devices and products trusted by professionals worldwide – and regular training so we get the very best out of them.">Geräte und Produkte, mit denen Profis weltweit arbeiten – und laufende Weiterbildung, damit wir sie richtig einsetzen.</p>
     <div class="tech">
-      <div class="tcard rv"><span class="num">I</span><h3>LPG Endermologie</h3><p class="brand" data-en="Face &amp; body · France">Gesicht &amp; Körper · Frankreich</p><p data-en="Painless mechanical massage with rollers and gentle suction.<br>It loosens tension, supports lymph flow and stimulates the skin's own collagen – for firmer, smoother skin.">Schmerzfreie Massage mit Rollen und sanftem Sog.<br>Sie löst Verspannungen, unterstützt den Lymphfluss und regt das hauteigene Kollagen an – für straffere, glattere Haut.</p><a href="mailto:info@beautyhautecouture.ch?subject=LPG%20Endermologie" data-en="Ask about LPG →">LPG anfragen →</a></div>
-      <div class="tcard rv"><span class="num">II</span><h3>ACCOR</h3><p class="brand">Cosmetic Corrector</p><p data-en="Skin tightening without surgery.<br>As seen on TV.">Hautstraffung ohne OP.<br>Bekannt aus dem TV.</p><a href="mailto:info@beautyhautecouture.ch?subject=ACCOR%20Hautstraffung" data-en="Ask about ACCOR →">ACCOR anfragen →</a></div>
-      <div class="tcard rv"><span class="num">III</span><h3>BBGlow</h3><p class="brand" data-en="45 min · CHF 220">45 Min. · CHF 220</p><p data-en="An even, radiant complexion with a foundation effect – and softer dark circles under the eyes.">Ein ebenmässiger, strahlender Teint mit Foundation-Effekt – und sanft gemilderte Augenringe.</p><a href="mailto:info@beautyhautecouture.ch?subject=BBGlow" data-en="Ask about BBGlow →">BBGlow anfragen →</a></div>
+      <div class="tcard rv"><h3>LPG Endermologie</h3><p class="brand" data-en="Face &amp; body · France">Gesicht &amp; Körper · Frankreich</p><p data-en="Painless mechanical massage with rollers and gentle suction.<br>It loosens tension, supports lymph flow and stimulates the skin's own collagen – for firmer, smoother skin.">Schmerzfreie Massage mit Rollen und sanftem Sog.<br>Sie löst Verspannungen, unterstützt den Lymphfluss und regt das hauteigene Kollagen an – für straffere, glattere Haut.</p><a href="mailto:info@beautyhautecouture.ch?subject=LPG%20Endermologie" data-en="Ask about LPG →">LPG anfragen →</a></div>
+      <div class="tcard rv"><h3>ACCOR</h3><p class="brand">Cosmetic Corrector</p><p data-en="Skin tightening without surgery.<br>As seen on TV.">Hautstraffung ohne OP.<br>Bekannt aus dem TV.</p><a href="mailto:info@beautyhautecouture.ch?subject=ACCOR%20Hautstraffung" data-en="Ask about ACCOR →">ACCOR anfragen →</a></div>
+      <div class="tcard rv"><h3>BBGlow</h3><p class="brand" data-en="45 min · CHF 220">45 Min. · CHF 220</p><p data-en="An even, radiant complexion with a foundation effect – and softer dark circles under the eyes.">Ein ebenmässiger, strahlender Teint mit Foundation-Effekt – und sanft gemilderte Augenringe.</p><a href="mailto:info@beautyhautecouture.ch?subject=BBGlow" data-en="Ask about BBGlow →">BBGlow anfragen →</a></div>
     </div>
     <div class="tech-img">
       <figure><img src="img/koerper.jpg" alt="EMS-Körperstraffung" data-en-alt="EMS body toning" width="1000" height="666" loading="lazy"><figcaption><a class="label light" href="#preise" data-tab="koerper" data-en="EMS body toning · 45&amp;nbsp;min · CHF&amp;nbsp;80&amp;nbsp;→">EMS-Körperstraffung · 45&nbsp;Min. · CHF&nbsp;80&nbsp;→</a></figcaption></figure>
@@ -952,13 +1004,15 @@ footer nav{gap:8px 22px}
         <div data-d="0,1"><span data-en="Sunday &amp; Monday">Sonntag &amp; Montag</span><span data-en="closed">geschlossen</span></div>
       </div>
       <p class="addr">Beauty Haute Couture GmbH<br>Stampfenbachstrasse&nbsp;103&nbsp;· 8006&nbsp;Zürich</p>
-      <ul class="way">
+      <a class="btn btn-dark route" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Directions in Google Maps →">Route in Google Maps →</a>
+      
+    </div>
+    <div class="map"><img src="img/map.svg" data-en-src="img/map-en.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" data-en-alt="Map: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – near Zürich main station and the Stampfenbachplatz tram stop" loading="lazy"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Beauty+Haute+Couture,+Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Karte in Google Maps öffnen" data-en-aria="Open the map in Google Maps"></a></div>
+    <ul class="way">
         <li><b data-en="On foot">Zu Fuss</b><span data-en="5 minutes from Zürich main station.">5 Minuten vom Hauptbahnhof Zürich.</span></li>
         <li><b>Tram</b><span data-en="Take tram 11 or 14 to Stampfenbachplatz, then walk up the street – the salon with the large windows is on your left.">Linien 11 und 14 bis «Stampfenbachplatz», dann die Strasse hinauf – der Salon mit den grossen Fenstern liegt links.</span></li>
         <li><b data-en="By car">Auto</b><span data-en="Free parking in our courtyard.">Gratis-Parkplätze im Innenhof.</span></li>
       </ul>
-    </div>
-    <div class="map"><img src="img/map.svg" alt="Karte: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – nahe Zürich HB und Tram Stampfenbachplatz" data-en-alt="Map: Beauty Haute Couture, Stampfenbachstrasse 103, 8006 Zürich – near Zürich main station and the Stampfenbachplatz tram stop" loading="lazy"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Beauty+Haute+Couture,+Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Karte in Google Maps öffnen" data-en-aria="Open the map in Google Maps"></a><a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Stampfenbachstrasse+103,+8006+Z%C3%BCrich" target="_blank" rel="noopener" data-en="Directions in Google Maps →">Route in Google Maps →</a></div>
   </div>
   </div>
 </section>
@@ -1227,6 +1281,7 @@ function setLang(l){
     if(el.dataset.de===undefined) el.dataset.de=el.innerHTML;
     el.innerHTML= l==='en'?el.dataset.en:el.dataset.de;});
   document.querySelectorAll('[data-en-alt]').forEach(el=>{if(el.dataset.deAlt===undefined)el.dataset.deAlt=el.alt;el.alt=l==='en'?el.dataset.enAlt:el.dataset.deAlt;});
+  document.querySelectorAll('[data-en-src]').forEach(el=>{if(el.dataset.deSrc===undefined)el.dataset.deSrc=el.getAttribute('src');el.setAttribute('src',l==='en'?el.dataset.enSrc:el.dataset.deSrc);});
   document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.deAria===undefined)el.dataset.deAria=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.enAria:el.dataset.deAria);});
   document.title=l==='en'?'Beauty Haute Couture · Beauty Salon Zürich':'Beauty Haute Couture · Kosmetikstudio Zürich';
   const md=document.querySelector('meta[name=description]');if(md){if(!md.dataset.de)md.dataset.de=md.content;md.content=l==='en'?'Beauty salon in Zürich: facials, lashes and brows, manicure and pedicure, waxing, LPG Endermologie. More than 20 years of experience, free parking in our courtyard.':md.dataset.de;}
