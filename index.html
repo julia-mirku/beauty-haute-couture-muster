@@ -762,10 +762,10 @@ footer nav{gap:8px 22px}
 /* v17: Charakter – Barock-Damast wie die silbernen Sessel im Salon, Salonfoto ganz transparent unter dem ersten Bildschirm */
 .hero{isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/salon.jpg) center 40%/cover no-repeat;opacity:.10;filter:blur(3px) grayscale(.35);transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/silk.png) 0 0/384px 384px repeat,linear-gradient(180deg,rgba(246,246,244,.55) 0%,rgba(246,246,244,.35) 55%,var(--ivory) 100%),radial-gradient(60% 70% at 85% 30%,rgba(122,61,95,.07),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/plaster.webp) 0 var(--ty,0px)/1024px 1024px repeat,linear-gradient(180deg,rgba(246,246,244,.55) 0%,rgba(246,246,244,.35) 55%,var(--ivory) 100%),radial-gradient(60% 70% at 85% 30%,rgba(122,61,95,.07),transparent 70%)}
 #haarfrei,#technik,#salon{position:relative;isolation:isolate}
-#haarfrei::before,#technik::before,#salon::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/silk.png) 0 0/384px 384px repeat}
-#preise,#gutschein,#kontakt{background:url(img/silk.png) 0 0/384px 384px repeat,radial-gradient(closest-side at 86% 38%,rgba(122,61,95,.075),transparent),radial-gradient(closest-side at 12% 66%,rgba(169,171,177,.2),transparent),var(--ivory)}
+#haarfrei::before,#technik::before,#salon::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/plaster.webp) 0 var(--ty,0px)/1024px 1024px repeat}
+#preise,#gutschein,#kontakt{background:url(img/plaster.webp) 0 var(--ty,0px)/1024px 1024px repeat,radial-gradient(closest-side at 86% 38%,rgba(122,61,95,.075),transparent),radial-gradient(closest-side at 12% 66%,rgba(169,171,177,.2),transparent),var(--ivory)}
 
 
 /* v17: Kontakt kompakt – Zeiten links, Karte rechts gleich hoch, Anfahrt als Reihe darunter */
@@ -781,7 +781,7 @@ footer nav{gap:8px 22px}
 /* v17: ohne Nummern; schmaler Footer */
 .steps li{justify-content:center;min-height:52px}
 .steps li:not(:last-child) span::after{content:"\00a0\2192";color:var(--orchid);font-family:var(--sans);font-weight:400}
-footer{padding:18px 0 16px!important;font-size:13.5px;background:url(img/silk.png) 0 0/384px 384px repeat,var(--ivory)}
+footer{padding:18px 0 16px!important;font-size:13.5px;background:url(img/plaster.webp) 0 var(--ty,0px)/1024px 1024px repeat,var(--ivory)}
 footer .wrap{align-items:center;gap:8px 28px}
 footer .mark b{font-size:9px;margin-bottom:3px}footer .mark span{font-size:17px}
 footer .f-info{gap:4px 18px}
@@ -848,7 +848,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 #haarfrei{background:radial-gradient(closest-side at 86% 22%,rgba(94,46,73,.08),transparent),radial-gradient(closest-side at 10% 72%,rgba(150,152,162,.2),transparent),linear-gradient(180deg,var(--ivory) 0,var(--cream) 240px)}
 #technik{background:radial-gradient(closest-side at 14% 30%,rgba(94,46,73,.07),transparent),radial-gradient(closest-side at 90% 70%,rgba(150,152,162,.2),transparent),linear-gradient(180deg,var(--cream) 0,var(--cream) calc(100% - 240px),var(--ivory) 100%)}
 #salon{background:radial-gradient(closest-side at 84% 34%,rgba(94,46,73,.08),transparent),radial-gradient(closest-side at 12% 76%,rgba(150,152,162,.2),transparent),linear-gradient(180deg,var(--ivory) 0,var(--cream) 200px,var(--cream) calc(100% - 200px),var(--ivory) 100%)}
-#preise,#gutschein,#kontakt{background:url(img/silk.png) 0 0/384px 384px repeat,radial-gradient(closest-side at 86% 38%,rgba(94,46,73,.1),transparent),radial-gradient(closest-side at 12% 66%,rgba(150,152,162,.26),transparent),var(--ivory)}
+#preise,#gutschein,#kontakt{background:url(img/plaster.webp) 0 var(--ty,0px)/1024px 1024px repeat,radial-gradient(closest-side at 86% 38%,rgba(94,46,73,.1),transparent),radial-gradient(closest-side at 12% 66%,rgba(150,152,162,.26),transparent),var(--ivory)}
 @media (max-width:900px){
   .hero::before{background-image:url(img/hero-scene-s.webp);background-position:60% 0;background-size:100% auto;background-color:var(--noir)}
   .hero::after{background:linear-gradient(180deg,rgba(14,13,15,.55) 0%,rgba(14,13,15,.72) 30%,rgba(14,13,15,.9) 55%,#0E0D0F 75%)}
@@ -1360,5 +1360,10 @@ function fitTitles(){document.querySelectorAll('.h2').forEach(h=>{h.classList.re
 addEventListener('resize',fitTitles);addEventListener('load',fitTitles);document.fonts&&document.fonts.ready.then(fitTitles);
 </script>
 <script>document.addEventListener('touchstart',function(){},{passive:true});</script>
+<script>
+/* Putz-Textur: über alle Blöcke durchgehend (Phase an der Seite ausgerichtet, keine Nähte) */
+(function(){function a(){document.querySelectorAll('section,footer').forEach(function(el){var t=el.getBoundingClientRect().top+window.scrollY;el.style.setProperty('--ty',(-(Math.round(t)%1024))+'px');});}
+window.addEventListener('load',a);window.addEventListener('resize',a);if(window.ResizeObserver){new ResizeObserver(a).observe(document.body);}a();})();
+</script>
 </body>
 </html>
