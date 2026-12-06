@@ -826,7 +826,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 @media (max-width:600px){.facts .wrap{grid-template-columns:1fr 1fr;column-gap:16px}.fact:nth-child(3){grid-column:1/-1}}
 </style>
 </head>
-<body>
+<body class="fak1">
 
 <div class="mk-hinweis" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')" data-en="Website draft by &lt;a class=&quot;jr-link&quot; href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · preview only.&lt;span class=&quot;mk-long&quot;&gt; Like this draft? We can put it live at your existing address – the link stays the same, only the look changes.&lt;/span&gt;">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht.<span class="mk-long"> Gefällt Ihnen der Entwurf? Auf Wunsch schalten wir ihn unter Ihrer bestehenden Adresse auf – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 
@@ -1334,26 +1334,11 @@ addEventListener('resize',fitTitles);addEventListener('load',fitTitles);document
 (function(){function a(){document.querySelectorAll('section,footer').forEach(function(el){var t=el.getBoundingClientRect().top+window.scrollY;el.style.setProperty('--ty',(-(Math.round(t)%1024))+'px');el.style.setProperty('--ty6',(-(Math.round(t)%640))+'px');});}
 window.addEventListener('load',a);window.addEventListener('resize',a);if(window.ResizeObserver){new ResizeObserver(a).observe(document.body);}a();})();
 </script>
-<style id="fon-schalter">/* v23 (Julia 06.12): Faktur-Schalter Фон: Сейчас / Фактура 1 (Putz von My Beauty Home, Perlton Haute). Standard: Сейчас; ?bg=new = Фактура 1 */
-body.bgn .hero::after{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat,linear-gradient(180deg,rgba(246,246,244,.55) 0%,rgba(246,246,244,.35) 55%,var(--ivory) 100%),radial-gradient(60% 70% at 85% 30%,rgba(122,61,95,.07),transparent 70%)}
-body.bgn #haarfrei::before,body.bgn #technik::before,body.bgn #salon::before{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat}
-body.bgn #preise,body.bgn #gutschein,body.bgn #kontakt{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat,radial-gradient(closest-side at 86% 38%,rgba(94,46,73,.1),transparent),radial-gradient(closest-side at 12% 66%,rgba(150,152,162,.26),transparent),var(--ivory)}
-body.bgn footer{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat,var(--ivory)}
-.fon-sw{position:fixed;right:16px;top:96px;z-index:55;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:99px;background:rgba(251,251,250,.96);border:1px solid rgba(14,14,15,.12);box-shadow:0 12px 30px -18px rgba(94,46,73,.55);font:500 13px/1 var(--sans);color:#5B5C62}
-.fon-sw span{margin-right:4px}
-.fon-sw button{border:1px solid transparent;background:transparent;border-radius:99px;padding:8px 13px;min-height:36px;cursor:pointer;font:inherit;color:#5B5C62;transition:background .25s,border-color .25s}
-.fon-sw button:hover{background:rgba(195,196,200,.35)}
-.fon-sw button[aria-pressed="true"]{background:#7A3D5F;color:#fff}
-@media(max-width:900px){.fon-sw{right:10px;font-size:12.5px}.fon-sw button{padding:7px 11px}}
-/* v25 · Schalter nicht mehr fixed: steht im ersten Bildschirm neben dem Label, überdeckt nichts */
-.fon-sw{position:static;display:inline-flex;vertical-align:middle;margin-left:14px;box-shadow:none}
-@media(max-width:600px){.fon-sw{display:flex;width:max-content;margin:12px 0 0}}
+<style id="fon-fakt1">/* v26 (Julia 06.12: «фактура 1»): Фактура 1 fest auf allen Blöcken (Putz von My Beauty Home, Perlton Haute); Schalter entfernt */
+body.fak1 .hero::after{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat,linear-gradient(180deg,rgba(246,246,244,.55) 0%,rgba(246,246,244,.35) 55%,var(--ivory) 100%),radial-gradient(60% 70% at 85% 30%,rgba(122,61,95,.07),transparent 70%)}
+body.fak1 #haarfrei::before,body.fak1 #technik::before,body.fak1 #salon::before{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat}
+body.fak1 #preise,body.fak1 #gutschein,body.fak1 #kontakt{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat,radial-gradient(closest-side at 86% 38%,rgba(94,46,73,.1),transparent),radial-gradient(closest-side at 12% 66%,rgba(150,152,162,.26),transparent),var(--ivory)}
+body.fak1 footer{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 640px repeat,var(--ivory)}
 </style>
-<div class="fon-sw" id="fonSw" role="group" aria-label="Фон"><span>Фон:</span><button type="button" data-bg="now" aria-pressed="true">Сейчас</button><button type="button" data-bg="new" aria-pressed="false">Фактура 1</button></div>
-<script>(function(){var b=document.body,w=document.getElementById('fonSw'),h=document.getElementById('top');
-function set(v){b.classList.toggle('bgn',v==='new');w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.bg===v?'true':'false')})}
-set(/[?&]bg=new/.test(location.search)?'new':'now');
-w.addEventListener('click',function(e){var x=e.target.closest('button');if(x)set(x.dataset.bg)});
-var lab=document.querySelector('#start .label');if(lab)lab.insertAdjacentElement('afterend',w);})();</script>
 </body>
 </html>
