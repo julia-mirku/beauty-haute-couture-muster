@@ -835,6 +835,18 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
   .row .plus{grid-column:2;grid-row:1/3;align-self:center}
 }
 @media (max-width:370px){.row{grid-template-columns:minmax(0,1fr) 28px}}
+/* v29 · Ganzkörper-Waxing in der Gesicht-Spalte (unten), lange Leiste unter dem Rechner entfällt */
+#zones .zgroup:first-child{display:flex;flex-direction:column}
+#zones .z-full{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;margin-top:auto;padding:12px 14px;background:#fff;border-radius:8px}
+#zones .zgroup:first-child .chips{margin-bottom:14px}
+#zones .z-full b{grid-column:1;grid-row:1;font-size:18px;white-space:normal}
+#zones .z-full strong{grid-column:2;grid-row:1;margin-left:0;font-size:18px}
+#zones .z-full span{grid-column:1/-1;grid-row:2;font-size:14px;white-space:normal}
+#zones .z-full[aria-pressed="true"]{background:var(--orchid)}
+@media (min-width:1181px){.planner{grid-template-areas:"h h" "z s"}}
+@media (min-width:901px) and (max-width:1180px){.planner{grid-template-areas:"h" "z" "s"}}
+@media (max-width:900px){#zones .zgroup:first-child .chips{margin-bottom:0}#zones .z-full{margin:4px 0 12px}}
+@media (min-width:901px){#zones .z-full{grid-template-columns:1fr;gap:2px}#zones .z-full b{white-space:nowrap}#zones .z-full strong{grid-column:1;grid-row:2}#zones .z-full span{grid-column:1;grid-row:3}}
 </style>
 </head>
 <body class="fak1">
@@ -1201,12 +1213,13 @@ function renderMenu(){
 }
 let openG=0;
 function renderZones(){
+  const zf0=document.querySelector('.z-full'); if(zf0&&zf0.parentNode) zf0.parentNode.removeChild(zf0); window.__zf=zf0||window.__zf;
   document.getElementById('zones').innerHTML=Z.slice(0,5).map((g,gi)=>{
     const chips=g.z.map((z,zi)=>({z,id:gi+'-'+zi})).filter(o=>o.z[4]==='b'||o.z[4]===who)
       .map(o=>`<button type="button" class="chip" data-add="w:${o.id}" aria-pressed="${order.has('w:'+o.id)}">${L==='en'?o.z[1]:o.z[0]} <span>${o.z[2]||t({de:'auf Anfrage',en:'on request'})}</span></button>`).join('');
     const nsel=g.z.filter((z,zi)=>order.has('w:'+gi+'-'+zi)).length;
     return `<div class="zgroup${gi===openG?' open':''}"><h4><button type="button" class="zg-t" data-zg="${gi}" aria-expanded="${gi===openG}">${t(g.g)}${nsel?` <i>${nsel}</i>`:''}</button></h4><div class="chips">${chips}</div></div>`;}).join('');
-  const zf=document.querySelector('.z-full'); const zz=Z[5].z[0];
+  const zf=window.__zf; const zz=Z[5].z[0]; const g0=document.querySelector('#zones .zgroup'); if(g0) g0.appendChild(zf);
   zf.innerHTML=`<b>${t({de:'Ganzkörper-Waxing',en:'Full-body wax'})}</b><span>${t({de:'alle Zonen in einem Termin',en:'every zone in one appointment'})}</span><strong>CHF ${zz[2]}</strong>`;
   zf.setAttribute('aria-pressed',order.has('w:5-0'));
 }
