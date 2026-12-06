@@ -1345,13 +1345,15 @@ body.bgn footer{background:url(img/bg_putz_haute.webp) 0 var(--ty6,0px)/640px 64
 .fon-sw button:hover{background:rgba(195,196,200,.35)}
 .fon-sw button[aria-pressed="true"]{background:#7A3D5F;color:#fff}
 @media(max-width:900px){.fon-sw{right:10px;font-size:12.5px}.fon-sw button{padding:7px 11px}}
+/* v25 · Schalter nicht mehr fixed: steht im ersten Bildschirm neben dem Label, überdeckt nichts */
+.fon-sw{position:static;display:inline-flex;vertical-align:middle;margin-left:14px;box-shadow:none}
+@media(max-width:600px){.fon-sw{display:flex;width:max-content;margin:12px 0 0}}
 </style>
 <div class="fon-sw" id="fonSw" role="group" aria-label="Фон"><span>Фон:</span><button type="button" data-bg="now" aria-pressed="true">Сейчас</button><button type="button" data-bg="new" aria-pressed="false">Фактура 1</button></div>
 <script>(function(){var b=document.body,w=document.getElementById('fonSw'),h=document.getElementById('top');
 function set(v){b.classList.toggle('bgn',v==='new');w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.bg===v?'true':'false')})}
 set(/[?&]bg=new/.test(location.search)?'new':'now');
 w.addEventListener('click',function(e){var x=e.target.closest('button');if(x)set(x.dataset.bg)});
-function pos(){if(h)w.style.top=(Math.max(0,h.getBoundingClientRect().bottom)+10)+'px'}
-pos();addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos);setInterval(pos,400)})();</script>
+var lab=document.querySelector('#start .label');if(lab)lab.insertAdjacentElement('afterend',w);})();</script>
 </body>
 </html>
