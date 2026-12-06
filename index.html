@@ -820,6 +820,10 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 
 /* v23 (Julia 06.12): Gutschein-Schatten läuft weich in den nächsten Block aus — kein Abriss, keine Kante */
 #gutschein{position:relative;z-index:1}
+/* v24 · Ort nur im Adressblock: Fakt „5 Min. vom HB“ raus, drei Fakten gleich breit */
+.facts .wrap{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.facts .wrap{grid-template-columns:repeat(3,1fr);column-gap:16px}.fact:nth-child(even){padding-left:0}}
+@media (max-width:600px){.facts .wrap{grid-template-columns:1fr 1fr;column-gap:16px}.fact:nth-child(3){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -860,7 +864,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
     <div>
       <span class="label" data-en="Beauty salon · Zürich">Kosmetikstudio · Zürich</span>
       <h1 data-en="Beauty,<br><em>made to measure.</em>">Schönheit,<br><em>nach Mass.</em></h1>
-      <p class="lead" data-en="Face, body, eyes, hands – with modern technology and meticulous attention to detail.<br>A five-minute walk from Zürich main station, with <b>free parking</b> in our courtyard.">Gesicht, Körper, Augen, Hände – mit moderner Technik und viel Liebe zum Detail.<br>Fünf Gehminuten vom Hauptbahnhof Zürich, mit <b>Gratis‑Parkplätzen</b> im Innenhof.</p>
+      <p class="lead" data-en="Face, body, eyes, hands – with modern technology and meticulous attention to detail.<br><b>Free parking</b> in our courtyard.">Gesicht, Körper, Augen, Hände – mit moderner Technik und viel Liebe zum Detail.<br><b>Gratis‑Parkplätze</b> im Innenhof.</p>
       <div class="ctas">
         <a class="btn btn-dark" href="https://www.beautyhautecouture.ch/online-booking-behandlungen" target="_blank" rel="noopener" data-en="Book an appointment">Termin buchen</a>
         <a class="btn btn-ghost" href="tel:+41442027700" data-en="Call 044 202 77 00">Anrufen · 044 202 77 00</a>
@@ -879,7 +883,6 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
   <div class="facts">
     <div class="wrap">
       <div class="fact"><b>20+</b><span data-en="years in beauty">Jahre Erfahrung</span></div>
-      <div class="fact"><b data-en="5 min">5 Min.</b><span data-en="walk from Zürich main&amp;nbsp;station">zu Fuss vom HB</span></div>
       <div class="fact"><b data-en="Free">Gratis</b><span data-en="parking in the&amp;nbsp;courtyard">Parkplätze im&nbsp;Innenhof</span></div>
       <div class="fact"><b data-en="Tue–Sat">Di–Sa</b><span data-en="Tue–Fri&amp;nbsp;10&amp;nbsp;am–8&amp;nbsp;pm · Sat&amp;nbsp;10&amp;nbsp;am–6&amp;nbsp;pm">Di–Fr&nbsp;10–20 · Sa&nbsp;10–18</span></div>
     </div>
